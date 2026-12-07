@@ -1,0 +1,301 @@
+
+/* =================================
+   HOME PAGE
+================================= */
+
+.home-page {
+    min-height: calc(100vh - 45px);
+    background: #f5f3ff;
+    color: #111827;
+    overflow: hidden;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.home-hero {
+    padding: 25px 0 10px;
+    position: relative;
+}
+
+.hero-content {
+    padding: 20px 5px;
+}
+
+/* =================================
+   HERO BADGE
+================================= */
+
+.hero-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #e8e0ff;
+    color: #5125e9;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   HERO HEADING
+================================= */
+
+.hero-content h1 {
+    color: #101936;
+    font-size: clamp(32px, 3.8vw, 48px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.hero-content h1 span {
+    color: #5125e9;
+}
+
+/* =================================
+   HERO DESCRIPTION
+================================= */
+
+.hero-content p {
+    max-width: 490px;
+    color: #34415f;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 17px;
+}
+
+/* =================================
+   HERO BUTTONS
+================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.get-started-btn,
+.learn-more-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.get-started-btn {
+    background: linear-gradient(90deg, #5125e9, #702df0);
+    color: #fff;
+    border: 1px solid #5125e9;
+}
+
+.get-started-btn:hover {
+    background: #4020c5;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.learn-more-btn {
+    background: transparent;
+    color: #17213b;
+    border: 1px solid #8993bd;
+}
+
+.learn-more-btn:hover {
+    background: #e8e0ff;
+    border-color: #5125e9;
+    color: #5125e9;
+}
+
+/* =================================
+   HERO ILLUSTRATION
+================================= */
+
+.hero-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-illustration img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =================================
+   FEATURES SECTION
+================================= */
+
+.home-features {
+    padding: 10px 0 20px;
+}
+
+.feature-card {
+    height: 100%;
+    min-height: 130px;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #eeeaff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(91, 65, 190, 0.08);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(91, 65, 190, 0.14);
+}
+
+/* =================================
+   FEATURE ICON
+================================= */
+
+.feature-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8e0ff;
+    color: #5125e9;
+    border-radius: 11px;
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+/* =================================
+   FEATURE TEXT
+================================= */
+
+.feature-card h5 {
+    color: #101936;
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+.feature-card p {
+    color: #34415f;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 991px) {
+
+    .home-hero {
+        padding: 30px 0 15px;
+    }
+
+    .hero-content {
+        text-align: center;
+        padding: 15px;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-illustration img {
+        max-width: 500px;
+    }
+
+    .home-features {
+        padding-top: 15px;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 576px) {
+
+    .home-hero {
+        padding: 25px 0 10px;
+    }
+
+    .hero-content {
+        padding: 10px 3px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-badge {
+        font-size: 12px;
+    }
+
+    .hero-illustration img {
+        max-width: 380px;
+    }
+
+    .home-features {
+        padding: 10px 0 20px;
+    }
+
+    .feature-card {
+        min-height: 125px;
+        padding: 14px;
+    }
+
+    .feature-card h5 {
+        font-size: 14px;
+    }
+
+    .feature-card p {
+        font-size: 12px;
+    }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-buttons {
+        gap: 8px;
+    }
+
+    .get-started-btn,
+    .learn-more-btn {
+        padding: 0 13px;
+        font-size: 12px;
+    }
+
+}

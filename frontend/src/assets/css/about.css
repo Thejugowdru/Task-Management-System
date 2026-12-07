@@ -1,0 +1,286 @@
+
+/* =================================
+   ABOUT PAGE
+================================= */
+
+.about-page {
+    min-height: calc(100vh - 45px);
+    background: #f5f3ff;
+    color: #111827;
+    overflow: hidden;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.about-hero {
+    padding: 20px 0 10px;
+}
+
+.about-content {
+    padding: 15px 0;
+}
+
+/* =================================
+   BADGE
+================================= */
+
+.about-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    background: #e8e0ff;
+    color: #5125e9;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.about-content h1 {
+    color: #111111;
+    font-size: clamp(36px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 5px;
+}
+
+.about-description {
+    max-width: 500px;
+    color: #17213b;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   HIGHLIGHTS
+================================= */
+
+.about-highlights {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.highlight-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8e0ff;
+    color: #5125e9;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+/* =================================
+   ILLUSTRATION
+================================= */
+
+.about-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-illustration img {
+    width: 100%;
+    max-width: 500px;
+    height: 270px;
+    object-fit: contain;
+}
+
+/* =================================
+   ABOUT CARDS
+================================= */
+
+.about-cards-section {
+    padding: 10px 0 25px;
+}
+
+.about-info-card {
+    height: 100%;
+    min-height: 145px;
+    padding: 17px 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e8e5f5;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(91, 65, 190, 0.08);
+    transition: all 0.3s ease;
+}
+
+.about-info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(91, 65, 190, 0.13);
+}
+
+/* =================================
+   CARD HEADING
+================================= */
+
+.about-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.about-card-heading h3 {
+    color: #111827;
+    font-size: 19px;
+    font-weight: 750;
+    margin: 0;
+}
+
+/* =================================
+   CARD ICONS
+================================= */
+
+.about-card-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.mission-icon,
+.audience-icon {
+    background: #e8d9ff;
+    color: #5926e9;
+}
+
+.vision-icon {
+    background: #d8e9ff;
+    color: #245cff;
+}
+
+/* =================================
+   CARD DESCRIPTION
+================================= */
+
+.about-info-card p {
+    color: #171717;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 991px) {
+
+    .about-hero {
+        padding-top: 25px;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .about-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-highlights {
+        justify-content: center;
+    }
+
+    .about-illustration img {
+        height: 230px;
+        max-width: 400px;
+    }
+
+    .about-cards-section {
+        padding-top: 15px;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 576px) {
+
+    .about-hero {
+        padding-top: 18px;
+    }
+
+    .about-content {
+        padding: 10px 0;
+    }
+
+    .about-badge {
+        font-size: 13px;
+    }
+
+    .about-content h1 {
+        font-size: 36px;
+    }
+
+    .about-description {
+        font-size: 14px;
+    }
+
+    .about-highlights {
+        gap: 10px;
+    }
+
+    .about-highlight {
+        font-size: 11px;
+    }
+
+    .highlight-icon {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        font-size: 18px;
+    }
+
+    .about-illustration img {
+        height: 190px;
+    }
+
+    .about-cards-section {
+        padding-top: 10px;
+        padding-bottom: 20px;
+    }
+
+    .about-info-card {
+        min-height: 125px;
+        padding: 15px;
+    }
+
+    .about-card-heading h3 {
+        font-size: 17px;
+    }
+
+    .about-info-card p {
+        font-size: 13px;
+    }
+
+}

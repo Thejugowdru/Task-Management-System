@@ -1,0 +1,322 @@
+
+/* =================================
+   FEATURES PAGE
+================================= */
+
+.features-page {
+    min-height: calc(100vh - 45px);
+    background: #f5f3ff;
+    color: #111827;
+    overflow: hidden;
+}
+
+/* =================================
+   HEADER SECTION
+================================= */
+
+.features-header {
+    padding: 10px 0 0;
+}
+
+.features-heading {
+    padding: 10px 12px;
+}
+
+.features-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    background: #e8e0ff;
+    color: #5125e9;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.features-heading h1 {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 800;
+    color: #101936;
+    letter-spacing: -1px;
+    margin-bottom: 3px;
+}
+
+.features-heading p {
+    color: #34415f;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   UNDERLINE
+================================= */
+
+.heading-underline {
+    width: 53px;
+    height: 3px;
+    background: #5125e9;
+    border-radius: 5px;
+}
+
+/* =================================
+   HEADER ILLUSTRATION
+================================= */
+
+.features-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.features-illustration img {
+    width: 100%;
+    max-width: 300px;
+    height: 130px;
+    object-fit: contain;
+}
+
+/* =================================
+   FEATURES LIST
+================================= */
+
+.features-list {
+    padding: 5px 0 20px;
+}
+
+/* =================================
+   FEATURE DETAIL CARD
+================================= */
+
+.feature-detail-card {
+    height: 100%;
+    min-height: 103px;
+    padding: 11px 15px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e8e5f5;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(91, 65, 190, 0.08);
+    transition: all 0.3s ease;
+}
+
+.feature-detail-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(91, 65, 190, 0.13);
+}
+
+/* =================================
+   CARD HEADING
+================================= */
+
+.feature-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 4px;
+}
+
+.feature-detail-heading h5 {
+    color: #101936;
+    font-size: 14px;
+    font-weight: 750;
+    margin: 0;
+}
+
+/* =================================
+   FEATURE ICON
+================================= */
+
+.detail-icon {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 22px;
+}
+
+.detail-icon.blue {
+    background: #4897f5;
+}
+
+.detail-icon.orange {
+    background: #ffb82e;
+}
+
+.detail-icon.purple {
+    background: #9360fa;
+}
+
+.detail-icon.green {
+    background: #32bd53;
+}
+
+.detail-icon.red {
+    background: #fa706b;
+}
+
+.detail-icon.sky {
+    background: #4caaf3;
+}
+
+.detail-icon.violet {
+    background: #7772f5;
+}
+
+.detail-icon.teal {
+    background: #29b9b2;
+}
+
+.detail-icon.pink {
+    background: #ed54a6;
+}
+
+/* =================================
+   FEATURE LIST ITEMS
+================================= */
+
+.feature-detail-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feature-detail-card li {
+    position: relative;
+    color: #17213b;
+    font-size: 11.5px;
+    line-height: 1.55;
+    padding-left: 25px;
+}
+
+.feature-detail-card li::before {
+    content: "\f26b";
+    font-family: "bootstrap-icons";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    color: #16b83b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 991px) {
+
+    .features-header {
+        padding-top: 20px;
+    }
+
+    .features-heading {
+        text-align: center;
+    }
+
+    .heading-underline {
+        margin: auto;
+    }
+
+    .features-illustration img {
+        max-width: 260px;
+        height: 120px;
+    }
+
+    .features-list {
+        padding-top: 15px;
+    }
+
+    .feature-detail-card {
+        min-height: 115px;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 576px) {
+
+    .features-header {
+        padding-top: 18px;
+    }
+
+    .features-heading {
+        padding: 10px 0;
+    }
+
+    .features-heading h1 {
+        font-size: 27px;
+    }
+
+    .features-heading p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .features-badge {
+        font-size: 12px;
+    }
+
+    .features-illustration img {
+        max-width: 230px;
+        height: 110px;
+    }
+
+    .features-list {
+        padding: 10px 0 20px;
+    }
+
+    .feature-detail-card {
+        min-height: 110px;
+        padding: 13px;
+    }
+
+    .feature-detail-heading h5 {
+        font-size: 13px;
+    }
+
+    .detail-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 20px;
+    }
+
+    .feature-detail-card li {
+        font-size: 11.5px;
+    }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+
+    .features-heading h1 {
+        font-size: 24px;
+    }
+
+    .feature-detail-card {
+        padding: 11px;
+    }
+
+    .feature-detail-heading {
+        gap: 8px;
+    }
+
+    .feature-detail-heading h5 {
+        font-size: 12px;
+    }
+
+}
