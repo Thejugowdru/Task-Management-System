@@ -28,6 +28,9 @@ class Category(models.Model):
             )
         ]
 
+    def __str__(self):
+        return f"{self.name}-{self.user}"
+
 
 class Task(models.Model):
     STATUS = [
@@ -72,7 +75,7 @@ class Task(models.Model):
     class Meta:
         verbose_name = "Task"
         verbose_name_plural = "Tasks"
-        ordering = ["-updated_at"]
+        ordering = ["-created_at"]
         constraints = [
             models.UniqueConstraint(
                 Lower("title"),
@@ -88,3 +91,6 @@ class Task(models.Model):
                 name="task_user_status_idx"
             )
         ]
+
+    def __str__(self):
+        return f"{self.title}-{self.user}"

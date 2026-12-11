@@ -1,11 +1,60 @@
 
-import React from 'react';
+import React, { useContext, useState } from 'react'
+import {Link, useNavigate} from 'react-router-dom'
+import { toast } from 'react-toastify';
+
 import '../assets/css/auth.css';
 import '../assets/css/responsive.css';
 import LaptopImage from '../assets/Desk Scene.png';
 import Navbar from '../components/Navbar';
+import { AuthContext } from '../AuthProvider';
+import axiosInstance from '../axiosInterceptor';
 
 const Register = () => {
+  const [registerFormData, setRegisterFormData] = useState({
+    first_name:"",
+    last_name: "",
+    email: "",
+    password: "",
+    confirm_password: ""
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const {isLoggedIn, setIsLoggedIn} = useContext(AuthContext)
+
+  const handleRegisterFormData = (e) => {
+    setRegisterFormData({...registerFormData, [e.target.name]:e.target.value});
+  }
+
+  const handleRegisterFormSubmit = async (e) => {
+    setLoading(true);
+    e.preventDefault();
+    try {
+      const response = await axiosInstance.post("accounts/register/", registerFormData);
+      setErrors({});
+      localStorage.setItem("accessToken", response.data.access);
+      localStorage.setItem("refreshToken", response.data.refresh);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      toast.success(response.data.message)
+      setIsLoggedIn(true)
+      navigate("/dashboard")
+    } catch (error) {
+      if (error.response) {
+        setErrors(error.response.data || {});
+      } else {
+        setErrors({
+          general: "Unable to connect to the server. Please try again."
+        });
+      }
+    } finally{
+      setLoading(false);
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -61,14 +110,25 @@ const Register = () => {
                 <div className="auth-card">
 
                   <div className="auth-card-body">
+                    {errors.general && (
+                      <div className="alert alert-danger alert-dismissible fade show mt-4" role="alert">
+                        {errors.general}
 
+                        <button
+                          type="button"
+                          className="btn-close"
+                          onClick={() => setErrors({ ...errors, general: "" })}
+                          aria-label="Close"
+                        ></button>
+                      </div>
+                    )}
                     <h2>Register</h2>
 
                     <p className="auth-description">
                       Create a new account to get started.
                     </p>
 
-                    <form>
+                    <form onSubmit={handleRegisterFormSubmit}>
 
                       <div className="row g-3">
 
@@ -82,26 +142,32 @@ const Register = () => {
                             <i className="bi bi-person"></i>
                             <input
                               type="text"
+                              name="first_name"
                               className="form-control"
                               placeholder="Enter first name"
+                              value={registerFormData.first_name}
+                              onChange={handleRegisterFormData}
                               required
                             />
                           </div>
+                          <small className="text-danger">{errors.first_name && errors.first_name}</small>
                         </div>
 
                         {/* Last Name */}
                         <div className="col-md-6">
                           <label className="form-label">
-                            Last Name <span>*</span>
+                            Last Name
                           </label>
 
                           <div className="auth-input-group">
                             <i className="bi bi-person"></i>
                             <input
                               type="text"
+                              name="last_name"
                               className="form-control"
                               placeholder="Enter last name"
-                              required
+                              value={registerFormData.last_name}
+                              onChange={handleRegisterFormData}
                             />
                           </div>
                         </div>
@@ -116,11 +182,15 @@ const Register = () => {
                             <i className="bi bi-envelope"></i>
                             <input
                               type="email"
+                              name="email"
                               className="form-control"
                               placeholder="Enter your email"
+                              value={registerFormData.email}
+                              onChange={handleRegisterFormData}
                               required
                             />
                           </div>
+                          <small className="text-danger">{errors.email && errors.email}</small>
                         </div>
 
                         {/* Password */}
@@ -132,13 +202,20 @@ const Register = () => {
                           <div className="auth-input-group">
                             <i className="bi bi-lock"></i>
                             <input
-                              type="password"
+                              type={showPassword?"text":"password"}
+                              name="password"
                               className="form-control"
                               placeholder="Enter password"
+                              value={registerFormData.password}
+                              onChange={handleRegisterFormData}
                               required
                             />
-                            <i className="bi bi-eye-slash password-icon"></i>
+                            <i 
+                              className={`bi ${showPassword?"bi-eye-slash":"bi-eye"} password-icon`}
+                              onClick={()=>setShowPassword(!showPassword)}
+                            ></i>
                           </div>
+                          <small className="text-danger">{errors.password && errors.password}</small>
                         </div>
 
                         {/* Confirm Password */}
@@ -150,13 +227,20 @@ const Register = () => {
                           <div className="auth-input-group">
                             <i className="bi bi-lock"></i>
                             <input
-                              type="password"
+                              type={showConfirmPassword?"text":"password"}
+                              name="confirm_password"
                               className="form-control"
                               placeholder="Confirm your password"
+                              value={registerFormData.confirm_password}
+                              onChange={handleRegisterFormData}
                               required
                             />
-                            <i className="bi bi-eye password-icon"></i>
+                            <i 
+                              className={`bi ${showConfirmPassword?"bi-eye-slash":"bi-eye"} password-icon`}
+                              onClick={()=>setShowConfirmPassword(!showConfirmPassword)}
+                            ></i>
                           </div>
+                          <small className="text-danger">{errors.confirm_password && errors.confirm_password}</small>
                         </div>
 
                         {/* Register Button */}
@@ -165,8 +249,20 @@ const Register = () => {
                             type="submit"
                             className="auth-submit-btn"
                           >
-                            <i className="bi bi-person-plus me-2"></i>
-                            Create Account
+                            {
+                              loading?(
+                                <>
+                                  Please Wait..
+                                  <span className="spinner-border spinner-border-sm ms-2"></span>
+                                </>
+                              ):(
+                                <>
+                                  <i className="bi bi-person-plus me-2"></i>
+                                  Create Account
+                                </>
+                              )
+                            }
+
                           </button>
                         </div>
 
@@ -174,9 +270,11 @@ const Register = () => {
 
                     </form>
 
+
+
                     <p className="auth-bottom-text">
                       Already have an account?
-                      <a href="/login">Login</a>
+                      <Link to={"/login"}>Login</Link>
                     </p>
 
                   </div>

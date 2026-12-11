@@ -1,18 +1,37 @@
 
-import React from 'react';
+import React, { useContext } from 'react';
 import "../assets/css/navbar.css";
 import '../assets/css/responsive.css';
+import { AuthContext } from '../AuthProvider';
+import { Link, useNavigate } from 'react-router-dom'
+import axiosInstance from '../axiosInterceptor';
 
 const Navbar = () => {
+  const {isLoggedIn, setIsLoggedIn} = useContext(AuthContext)
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      const response = await axiosInstance.post("accounts/logout/", {refresh: localStorage.getItem("refreshToken")})
+    } catch (error) {
+      console.error(error.response.data)
+    }
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    localStorage.removeItem("user");
+
+    setIsLoggedIn(false)
+    navigate("/login")
+  }
   return (
     <nav className="navbar navbar-expand-lg navbar-dark">
       <div className="container-fluid px-4">
 
         {/* Brand */}
-        <a className="navbar-brand fw-bold" href="/">
+        <Link className="navbar-brand fw-bold" to={"/"}>
           <i className="bi bi-clipboard-check me-2"></i>
           TaskManager
-        </a>
+        </Link>
 
         {/* Mobile Toggle */}
         <button
@@ -32,31 +51,46 @@ const Navbar = () => {
 
           <ul className="navbar-nav mx-auto">
             <li className="nav-item">
-              <a className="nav-link" href="/">Home</a>
+              <Link className="nav-link" to={"/"}>Home</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="/features">Features</a>
+              <Link className="nav-link" to={"/features"}>Features</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="/about">About</a>
+              <Link className="nav-link" to={"/about"}>About</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="/contact">Contact</a>
+              <Link className="nav-link" to={"/contact"}>Contact</Link>
             </li>
           </ul>
 
           {/* Authentication Buttons */}
           <div className="d-flex gap-2 nav-auth">
-            <a href="/login" className="btn nav-login">
-              Login
-            </a>
+            {isLoggedIn?(
+              <>
+                <Link to={"/dashboard"} className="btn nav-dashboard">
+                  Dashboard
+                </Link>
 
-            <a href="/register" className="btn nav-register">
-              Register
-            </a>
+                <button onClick={handleLogout} className="btn nav-logout">
+                  Logout
+                </button>                  
+              </>
+            ):(
+              <>
+                <Link to={"/login"} className="btn nav-login">
+                  Login
+                </Link>
+
+                <Link to={"/register"} className="btn nav-register">
+                  Register
+                </Link>              
+              </>
+            )}
+
           </div>
 
         </div>

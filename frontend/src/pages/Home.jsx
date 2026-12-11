@@ -1,12 +1,15 @@
 
-import React from 'react';
+import React, { useContext } from 'react';
 import '../assets/css/home.css';
 import '../assets/css/responsive.css';
 import LaptopImage from '../assets/Desk Scene.png';
 import Navbar from '../components/Navbar';
+import { AuthContext } from '../AuthProvider';
+import { Link } from 'react-router-dom';
 
 
 const Home = () => {
+  const {isLoggedIn, setIsLoggedIn} = useContext(AuthContext)
   return (
     <>
       <Navbar />
@@ -42,14 +45,15 @@ const Home = () => {
 
                   <div className="hero-buttons">
 
-                    <a href="/register" className="get-started-btn">
+                    <Link to={isLoggedIn?"/dashboard":"/register"} className="get-started-btn">
                       Get Started
                       <i className="bi bi-arrow-right"></i>
-                    </a>
+                    </Link>
 
-                    <a href="/about" className="learn-more-btn">
+                    <Link to={"/about"} className="learn-more-btn">
                       Learn More
-                    </a>
+                    </Link>
+
 
                   </div>
 

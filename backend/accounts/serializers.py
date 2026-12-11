@@ -17,13 +17,17 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate_password(self, value):
         confirm_password = self.initial_data.get("confirm_password")
         if len(value) < 8:
-            raise serializers.ValidationError({
-                "password": "Password must contain at least 8 characters."
-            })
-        if value != confirm_password:
-            raise serializers.ValidationError({
-                "confirm_password": "Passwords do not match."
-            })
+            raise serializers.ValidationError(
+                "Password must contain at least 8 characters."
+            )
+        return value
+
+    def validate_confirm_password(self, value):
+        password = self.initial_data.get("password")
+        if password != value:
+            raise serializers.ValidationError(
+                "Passwords do not match."
+            )
         return value
 
     # This method is automatically called when serializer.save()

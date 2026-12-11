@@ -10,7 +10,7 @@
 }
 
 .tm-tasks-layout {
-    --tm-task-sidebar-width: 172px;
+    --tm-task-sidebar-width: 182px;
     --tm-task-purple: #5526ed;
     --tm-task-border: #dce2f0;
 
@@ -683,7 +683,7 @@
 @media (max-width: 1199.98px) {
 
     .tm-tasks-layout {
-        --tm-task-sidebar-width: 165px;
+        --tm-task-sidebar-width: 170px;
     }
 
     .tm-tasks-content {
@@ -1015,9 +1015,6 @@
         margin-left: 0 !important;
     }
 
-    .tm-tasks-layout .tm-tasks-topbar {
-        padding-left: 58px !important;
-    }
 }
 
 
@@ -1053,8 +1050,8 @@
     justify-content: space-between;
     gap: 16px;
     min-height: 0;
-    padding: 17px 16px 0 18px;
-    margin-bottom: 18px;
+    padding: 0;
+    margin: 0 0 22px;
     border: 0;
     background: transparent;
 }
@@ -1083,7 +1080,7 @@
     font-size: 23px;
 }
 .tm-tasks-content {
-    padding: 0 16px 30px 18px;
+    padding: 0 0 30px;
 }
 .tm-tasks-content-actions {
     display: flex;
@@ -1100,5 +1097,297 @@
     .tm-tasks-welcome h1 { font-size: 25px; }
     .tm-tasks-welcome p { font-size: 12px; }
     .tm-tasks-topbar-actions { gap: 8px; }
-    .tm-tasks-content { padding: 0 13px 24px; }
+}
+
+/* =========================================================
+   MOBILE TABLE - FIX FIRST TWO COLUMNS
+   Keep # and Title visible during horizontal scrolling
+========================================================= */
+
+@media (max-width: 575.98px) {
+    .tm-tasks-layout .tm-task-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        position: relative;
+        isolation: isolate;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tm-tasks-layout .tm-task-table {
+        width: 100%;
+        min-width: 750px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* First column - # */
+    .tm-tasks-layout .tm-task-table th:nth-child(1),
+    .tm-tasks-layout .tm-task-table td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        width: 42px;
+        min-width: 42px;
+        max-width: 42px;
+        z-index: 3;
+        background: #f0f2fa;
+    }
+
+    .tm-tasks-layout .tm-task-table tbody td:nth-child(1) {
+        background: #fff;
+    }
+
+    /* Second column - Title */
+    .tm-tasks-layout .tm-task-table th:nth-child(2),
+    .tm-tasks-layout .tm-task-table td:nth-child(2) {
+        position: sticky;
+        left: 42px;
+        width: 180px;
+        min-width: 180px;
+        max-width: 180px;
+        z-index: 3;
+        background: #f0f2fa;
+        box-shadow: 3px 0 5px rgba(25, 35, 65, .08);
+    }
+
+    .tm-tasks-layout .tm-task-table tbody td:nth-child(2) {
+        background: #fff;
+    }
+
+    /* Keep sticky headers above table rows */
+    .tm-tasks-layout .tm-task-table thead th:nth-child(1),
+    .tm-tasks-layout .tm-task-table thead th:nth-child(2) {
+        z-index: 5;
+        background: #f0f2fa;
+    }
+
+    /* Preserve row hover effect on sticky cells */
+    .tm-tasks-layout .tm-task-table tbody tr:hover td:nth-child(1),
+    .tm-tasks-layout .tm-task-table tbody tr:hover td:nth-child(2) {
+        background: #fafaff;
+    }
+
+    /* Prevent long task titles from expanding the column */
+    .tm-tasks-layout .tm-task-title-cell {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+/* ============================================================
+   TASKMANAGER — CONSISTENT MOBILE APP HEADER
+   CSS only. Shared structure for all authenticated pages.
+   ============================================================ */
+@media (max-width: 575.98px) {
+  :root {
+    --tm-mobile-header-height: 76px;
+    --tm-mobile-page-gutter: 13px;
+  }
+
+  /* Keep the page canvas full-width; do not add legacy sidebar offsets. */
+  .tm-dashboard-main,
+  .tm-tasks-main,
+  .tm-categories-main,
+  .tm-add-main,
+  .tm-details-main,
+  .tm-profile-main {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--tm-mobile-header-height) 13px 28px !important;
+  }
+
+  /* First row: fixed hamburger at left, notification + profile at right. */
+  .tm-sidebar-toggle-button {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    right: auto !important;
+    z-index: 1402 !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+  }
+
+  .tm-topbar-actions,
+  .tm-tasks-topbar-actions,
+  .tm-categories-topbar-actions,
+  .tm-add-header-actions,
+  .tm-details-topbar-actions,
+  .tm-profile-topbar-actions,
+  .tm-details-page-header .tm-details-topbar-actions {
+    position: fixed !important;
+    top: 13px !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 1401 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    width: auto !important;
+    max-width: calc(100vw - 76px) !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .tm-profile-dropdown {
+    position: relative !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    z-index: 1403 !important;
+  }
+
+  .tm-profile-trigger {
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  /* Second row: consistent heading position and left alignment. */
+  .tm-topbar,
+  .tm-tasks-topbar,
+  .tm-categories-topbar,
+  .tm-add-page-header,
+  .tm-details-page-header,
+  .tm-profile-topbar {
+    position: relative !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 0 18px !important;
+    
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .tm-welcome,
+  .tm-tasks-welcome,
+  .tm-categories-welcome {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 8px 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .tm-welcome h1,
+  .tm-tasks-welcome h1,
+  .tm-categories-welcome h1,
+  .tm-add-page-title h1,
+  .tm-details-heading h1 {
+    margin: 0 0 4px !important;
+    text-align: left !important;
+    font-size: 25px !important;
+    line-height: 1.18 !important;
+    letter-spacing: -.6px !important;
+  }
+
+  .tm-welcome p,
+  .tm-tasks-welcome p,
+  .tm-categories-welcome p,
+  .tm-add-page-title p {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Keep content gutters identical on all pages. */
+  .tm-dashboard-main > .tm-overview-content,
+  .tm-tasks-content,
+  .tm-categories-content,
+  .tm-add-content,
+  .tm-details-content,
+  .tm-profile-content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    
+  }
+
+  /* Add/Edit task title and back arrow remain on the heading row. */
+  .tm-add-page-title {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tm-add-back,
+  .tm-details-back {
+    flex: 0 0 28px !important;
+    margin-top: 1px !important;
+  }
+
+  .tm-details-heading {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tm-details-heading-left {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  /* Dashboard and My Tasks content begins at the same vertical position. */
+  .tm-topbar,
+  .tm-tasks-topbar,
+  .tm-categories-topbar {
+    margin-bottom: 16px !important;
+    padding: 0 !important;
+  }
+
+  .tm-tasks-content-actions {
+    margin-top: 0 !important;
+  }
+
+  /* Never let the fixed header controls become part of the scroll area. */
+  .tm-dashboard-layout,
+  .tm-tasks-layout,
+  .tm-categories-layout,
+  .tm-add-layout,
+  .tm-details-layout {
+    overflow-x: clip !important;
+  }
+
+  /* Drawer-open state: show the drawer close X, hide floating hamburger. */
+  .tm-sidebar-toggle-input:checked ~ .tm-sidebar-toggle-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Desktop/tablet retain the existing page layouts. */
+
+
+/* Dashboard parity: identical main/sidebar geometry and heading baseline */
+@media (min-width: 576px) {
+    .tm-tasks-main {
+        padding: 17px 12px 32px 18px !important;
+    }
+    .tm-tasks-topbar {
+        padding: 0 !important;
+        margin: 0 0 22px !important;
+    }
+    .tm-tasks-content {
+        padding: 0 0 30px !important;
+    }
 }

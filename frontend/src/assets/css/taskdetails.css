@@ -22,6 +22,7 @@
 
 /* =========================================
    SIDEBAR
+   ORIGINAL STYLING PRESERVED
 ========================================= */
 
 .tm-details-sidebar {
@@ -129,6 +130,7 @@
 
 /* =========================================
    TOPBAR
+   ORIGINAL STYLING PRESERVED
 ========================================= */
 
 .tm-details-topbar {
@@ -768,3 +770,265 @@
         transition-duration: .01ms !important;
     }
 }
+
+/* =========================================
+   TASK DETAILS HEADER
+   MATCH DASHBOARD AND MY TASKS
+   Only header layout additions
+========================================= */
+
+.tm-details-page-header {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.tm-details-page-header .tm-details-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+.tm-details-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.tm-details-page-header .tm-details-topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 19px;
+    flex-shrink: 0;
+}
+
+/* Mobile header */
+@media (max-width: 575.98px) {
+
+    .tm-details-page-header {
+        margin-bottom: 16px;
+    }
+
+    .tm-details-page-header .tm-details-heading {
+        gap: 8px;
+    }
+
+    .tm-details-heading-left {
+        gap: 8px;
+    }
+
+    .tm-details-heading-left h1 {
+        font-size: 21px;
+    }
+
+    .tm-details-page-header .tm-details-topbar-actions {
+        gap: 8px;
+    }
+
+}
+
+/* ============================================================
+   TASKMANAGER — CONSISTENT MOBILE APP HEADER
+   CSS only. Shared structure for all authenticated pages.
+   ============================================================ */
+@media (max-width: 575.98px) {
+  :root {
+    --tm-mobile-header-height: 56px;
+    --tm-mobile-page-gutter: 13px;
+  }
+
+  /* Keep the page canvas full-width; do not add legacy sidebar offsets. */
+  .tm-dashboard-main,
+  .tm-tasks-main,
+  .tm-categories-main,
+  .tm-add-main,
+  .tm-details-main,
+  .tm-profile-main {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--tm-mobile-header-height) 13px 28px !important;
+  }
+
+  /* First row: fixed hamburger at left, notification + profile at right. */
+  .tm-sidebar-toggle-button {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    right: auto !important;
+    z-index: 1402 !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+  }
+
+  .tm-topbar-actions,
+  .tm-tasks-topbar-actions,
+  .tm-categories-topbar-actions,
+  .tm-add-header-actions,
+  .tm-details-topbar-actions,
+  .tm-profile-topbar-actions,
+  .tm-details-page-header .tm-details-topbar-actions {
+    position: fixed !important;
+    top: 13px !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 1401 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    width: auto !important;
+    max-width: calc(100vw - 76px) !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .tm-profile-dropdown {
+    position: relative !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    z-index: 1403 !important;
+  }
+
+  .tm-profile-trigger {
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  /* Second row: consistent heading position and left alignment. */
+  .tm-topbar,
+  .tm-tasks-topbar,
+  .tm-categories-topbar,
+  .tm-add-page-header,
+  .tm-details-page-header,
+  .tm-profile-topbar {
+    position: relative !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 0 18px !important;
+    
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .tm-welcome,
+  .tm-tasks-welcome,
+  .tm-categories-welcome {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 8px 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .tm-welcome h1,
+  .tm-tasks-welcome h1,
+  .tm-categories-welcome h1,
+  .tm-add-page-title h1,
+  .tm-details-heading h1 {
+    margin: 0 0 4px !important;
+    text-align: left !important;
+    font-size: 25px !important;
+    line-height: 1.18 !important;
+    letter-spacing: -.6px !important;
+  }
+
+  .tm-welcome p,
+  .tm-tasks-welcome p,
+  .tm-categories-welcome p,
+  .tm-add-page-title p {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Keep content gutters identical on all pages. */
+  .tm-dashboard-main > .tm-overview-content,
+  .tm-tasks-content,
+  .tm-categories-content,
+  .tm-add-content,
+  .tm-details-content,
+  .tm-profile-content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    
+  }
+
+  /* Add/Edit task title and back arrow remain on the heading row. */
+  .tm-add-page-title {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tm-add-back,
+  .tm-details-back {
+    flex: 0 0 28px !important;
+    margin-top: 1px !important;
+  }
+
+  .tm-details-heading {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tm-details-heading-left {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  /* Dashboard and My Tasks content begins at the same vertical position. */
+  .tm-topbar,
+  .tm-tasks-topbar,
+  .tm-categories-topbar {
+    margin-bottom: 16px !important;
+    padding: 0 !important;
+  }
+
+  .tm-tasks-content-actions {
+    margin-top: 0 !important;
+  }
+
+  /* Never let the fixed header controls become part of the scroll area. */
+  .tm-dashboard-layout,
+  .tm-tasks-layout,
+  .tm-categories-layout,
+  .tm-add-layout,
+  .tm-details-layout {
+    overflow-x: clip !important;
+  }
+
+  /* Drawer-open state: show the drawer close X, hide floating hamburger. */
+  .tm-sidebar-toggle-input:checked ~ .tm-sidebar-toggle-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Desktop/tablet retain the existing page layouts. */

@@ -1,8 +1,81 @@
+
 import '../assets/css/mytasks.css';
 import Sidebar from '../components/Sidebar';
 import ProfileDropdown from '../components/ProfileDropdown';
+import Loading from '../components/Loading';
+import { useEffect, useState } from 'react';
+import axiosInstance from '../axiosInterceptor';
+import { Link } from 'react-router-dom';
 
 const MyTasks = () => {
+  const [tasks, setTasks] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const fetchMyTasks = async (page = 1) => {
+    try {
+      setLoading(true);
+
+      const response = await axiosInstance.get('tasks/', {
+        params: {
+          'page-num': page,
+        },
+      });
+
+      setTasks(response.data);
+    } catch (error) {
+      console.error('Failed to fetch tasks:', error);
+
+      if (error.response) {
+        setError(
+          error.response.data?.detail ||
+          'Unable to load your tasks. Please try again.'
+        );
+      } else if (error.request) {
+        setError(
+          'Unable to connect to the server. Please check your internet connection.'
+        );
+      } else {
+        setError('Something went wrong. Please try again.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMyTasks();
+  }, []);
+
+  const getPaginationPages = (currentPage, totalPages) => {
+    const pages = [];
+
+    if (!currentPage || !totalPages) {
+      return pages;
+    }
+
+    if (currentPage > 3) {
+      pages.push('...');
+    }
+
+    const start = Math.max(1, currentPage - 2);
+    const end = Math.min(totalPages, currentPage + 1);
+
+    for (let page = start; page <= end; page++) {
+      pages.push(page);
+    }
+
+    if (currentPage < totalPages - 2) {
+      pages.push('...');
+    }
+
+    return pages;
+  };
+
+  if (loading) {
+    return <Loading />;
+  }
+
   return (
     <div className="tm-tasks-layout">
       <Sidebar />
@@ -13,25 +86,37 @@ const MyTasks = () => {
             <h1>My Tasks</h1>
             <p>Manage and track your tasks.</p>
           </div>
+
           <div className="tm-tasks-topbar-actions">
-            <button type="button" className="tm-tasks-notification" aria-label="Notifications">
-              <i className="bi bi-bell"></i><span></span>
+            <button
+              type="button"
+              className="tm-tasks-notification"
+              aria-label="Notifications"
+            >
+              <i className="bi bi-bell"></i>
+              <span></span>
             </button>
+
             <ProfileDropdown />
           </div>
         </header>
 
         <section className="tm-tasks-content">
           <div className="tm-tasks-content-actions">
-            <a href="/tasks/create" className="tm-add-task-btn">
-              <i className="bi bi-plus-lg"></i><span>Add Task</span>
-            </a>
+            <Link to="/tasks/create" className="tm-add-task-btn">
+              <i className="bi bi-plus-lg"></i>
+              <span>Add Task</span>
+            </Link>
           </div>
 
           <div className="tm-task-filters">
             <label className="tm-task-search">
               <i className="bi bi-search"></i>
-              <input type="search" placeholder="Search by task title..." aria-label="Search by task title" />
+              <input
+                type="search"
+                placeholder="Search by task title..."
+                aria-label="Search by task title"
+              />
             </label>
 
             <select aria-label="Filter by status">
@@ -70,73 +155,220 @@ const MyTasks = () => {
                   <th scope="col">Actions</th>
                 </tr>
               </thead>
+
               <tbody>
-                <tr>
-                  <td>1</td>
-                  <td className="tm-task-title-cell">Complete API integration</td>
-                  <td><span className="tm-category-tag development">Development</span></td>
-                  <td><span className="tm-priority-tag high">High</span></td>
-                  <td><span className="tm-status-tag in-progress">In Progress</span></td>
-                  <td className="tm-task-date-cell">30 Nov 2026</td>
-                  <td><div className="tm-task-actions">
-                    <a href="/tasks/1" title="View" aria-label="View task"><i className="bi bi-eye"></i></a>
-                    <a href="/tasks/1/edit" title="Edit" aria-label="Edit task"><i className="bi bi-pencil"></i></a>
-                    <button type="button" title="Delete" aria-label="Delete task"><i className="bi bi-trash3"></i></button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td className="tm-task-title-cell">Design task list page</td>
-                  <td><span className="tm-category-tag design">Design</span></td>
-                  <td><span className="tm-priority-tag medium">Medium</span></td>
-                  <td><span className="tm-status-tag pending">Pending</span></td>
-                  <td className="tm-task-date-cell">1 Dec 2026</td>
-                  <td><div className="tm-task-actions">
-                    <a href="/tasks/2" title="View" aria-label="View task"><i className="bi bi-eye"></i></a>
-                    <a href="/tasks/2/edit" title="Edit" aria-label="Edit task"><i className="bi bi-pencil"></i></a>
-                    <button type="button" title="Delete" aria-label="Delete task"><i className="bi bi-trash3"></i></button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td className="tm-task-title-cell">Write project documentation</td>
-                  <td><span className="tm-category-tag documentation">Documentation</span></td>
-                  <td><span className="tm-priority-tag high">High</span></td>
-                  <td><span className="tm-status-tag pending">Pending</span></td>
-                  <td className="tm-task-date-cell">1 Dec 2026</td>
-                  <td><div className="tm-task-actions">
-                    <a href="/tasks/3" title="View" aria-label="View task"><i className="bi bi-eye"></i></a>
-                    <a href="/tasks/3/edit" title="Edit" aria-label="Edit task"><i className="bi bi-pencil"></i></a>
-                    <button type="button" title="Delete" aria-label="Delete task"><i className="bi bi-trash3"></i></button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td className="tm-task-title-cell">Deploy to server</td>
-                  <td><span className="tm-category-tag devops">DevOps</span></td>
-                  <td><span className="tm-priority-tag low">Low</span></td>
-                  <td><span className="tm-status-tag completed">Completed</span></td>
-                  <td className="tm-task-date-cell">28 Nov 2026</td>
-                  <td><div className="tm-task-actions">
-                    <a href="/tasks/4" title="View" aria-label="View task"><i className="bi bi-eye"></i></a>
-                    <a href="/tasks/4/edit" title="Edit" aria-label="Edit task"><i className="bi bi-pencil"></i></a>
-                    <button type="button" title="Delete" aria-label="Delete task"><i className="bi bi-trash3"></i></button>
-                  </div></td>
-                </tr>
+                {error ? (
+                  <tr>
+                    <td colSpan="7" className="text-center">
+                      <p>{error}</p>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          fetchMyTasks(tasks.current_page || 1)
+                        }
+                      >
+                        Retry
+                      </button>
+                    </td>
+                  </tr>
+                ) : tasks.results?.length > 0 ? (
+                  tasks.results.map((task, index) => (
+                    <tr key={task.id}>
+                      <td>{(tasks.current_page - 1) * tasks.page_size + index + 1}</td>
+
+                      <td className="tm-task-title-cell">
+                        {task.title}
+                      </td>
+
+                      <td>
+                        <span className={`tm-category-tag`}>
+                          {task.category_name?task.category_name:"-"}
+                        </span>
+                      </td>
+
+                      <td>
+                        <span className={`tm-priority-tag ${task.priority?.toLowerCase()}`}>
+                          {task.priority}
+                        </span>
+                      </td>
+
+                      <td>
+                        <span className={`tm-status-tag ${task.status?.toLowerCase().replace(/\s+/g, '-')}`}>
+                          {task.status}
+                        </span>
+                      </td>
+
+                      <td className="tm-task-date-cell">
+                        {task.due_date
+                        ? new Date(task.due_date).toLocaleString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true,
+                          })
+                        : '-'}
+                      </td>
+
+                      <td>
+                        <div className="tm-task-actions">
+                          <Link
+                            to={`/tasks/${task.id}`}
+                            title="View"
+                            aria-label="View task"
+                          >
+                            <i className="bi bi-eye"></i>
+                          </Link>
+
+                          <Link
+                            to={`/tasks/${task.id}/edit`}
+                            title="Edit"
+                            aria-label="Edit task"
+                          >
+                            <i className="bi bi-pencil"></i>
+                          </Link>
+
+                          <a
+                            href="#delete-task-confirmation"
+                            title="Delete"
+                            aria-label="Delete task"
+                          >
+                            <i className="bi bi-trash3"></i>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="7" className="text-center">
+                      No tasks found.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
 
           <div className="tm-task-table-footer">
-            <p>Showing <strong>1 – 4</strong> of <strong>8</strong> tasks</p>
+            <p>
+              Showing{' '}
+              <strong>
+                {tasks.results?.length
+                  ? (tasks.current_page - 1) * tasks.page_size + 1
+                  : 0}
+                {' - '}
+                {tasks.results?.length
+                  ? Math.min(
+                      tasks.current_page * tasks.page_size,
+                      tasks.count
+                    )
+                  : 0}
+              </strong>{' '}
+              of <strong>{tasks.count || 0}</strong> tasks
+            </p>
+
             <nav className="tm-pagination" aria-label="Task pages">
-              <button type="button" disabled aria-label="Previous page"><i className="bi bi-chevron-left"></i></button>
-              <button type="button" className="active" aria-current="page">1</button>
-              <button type="button">2</button>
-              <button type="button" aria-label="Next page"><i className="bi bi-chevron-right"></i></button>
+              <button
+                type="button"
+                disabled={!!error || !tasks.previous}
+                aria-label="Previous page"
+                onClick={() =>
+                  fetchMyTasks(tasks.current_page - 1)
+                }
+              >
+                <i className="bi bi-chevron-left"></i>
+              </button>
+
+              {getPaginationPages(
+                tasks.current_page,
+                tasks.total_pages
+              ).map((page, index) =>
+                page === '...' ? (
+                  <span key={`ellipsis-${index}`}>...</span>
+                ) : (
+                  <button
+                    key={page}
+                    type="button"
+                    className={
+                      tasks.current_page === page ? 'active' : ''
+                    }
+                    aria-current={
+                      tasks.current_page === page ? 'page' : undefined
+                    }
+                    disabled={!!error}
+                    onClick={() => fetchMyTasks(page)}
+                  >
+                    {page}
+                  </button>
+                )
+              )}
+
+              <button
+                type="button"
+                disabled={!!error || !tasks.next}
+                aria-label="Next page"
+                onClick={() =>
+                  fetchMyTasks(tasks.current_page + 1)
+                }
+              >
+                <i className="bi bi-chevron-right"></i>
+              </button>
             </nav>
           </div>
         </section>
+
+        {/* Delete Confirmation Modal */}
+        <div
+          id="delete-task-confirmation"
+          className="tm-category-modal-overlay"
+        >
+          <section
+            className="tm-category-modal tm-category-delete-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-task-title"
+          >
+            <div className="tm-category-modal-header">
+              <span className="tm-category-modal-icon">
+                <i className="bi bi-trash3"></i>
+              </span>
+
+              <div className="tm-category-modal-title-wrap">
+                <h2 id="delete-task-title">Delete Task?</h2>
+                <p>
+                  Are you sure you want to delete this task?
+                </p>
+              </div>
+
+              <a
+                href="#"
+                className="tm-category-modal-close"
+                aria-label="Close"
+              >
+                <i className="bi bi-x-lg"></i>
+              </a>
+            </div>
+
+            <div className="tm-category-modal-actions">
+              <a
+                href="#"
+                className="tm-category-cancel-btn"
+              >
+                Cancel
+              </a>
+
+              <a
+                href="/tasks"
+                className="tm-category-submit-btn"
+              >
+                Delete Task
+              </a>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
   );

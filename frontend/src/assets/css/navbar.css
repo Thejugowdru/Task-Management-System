@@ -24,8 +24,8 @@
     color: #a78bfa;
 }
 
-/* Login Button */
-.nav-login {
+/* Login Button and Dashboard Button */
+.nav-login, .nav-dashboard {
     border: 1px solid #ffffff;
     color: #ffffff;
     font-weight: 500;
@@ -33,12 +33,12 @@
     border-radius: 8px;
 }
 
-.nav-login:hover {
+.nav-login:hover, .nav-dashboard:hover {
     background: #ffffff;
     color: #17213b;
 }
 
-/* Register Button */
+/* Register Button and logout */
 .nav-register {
     background: linear-gradient(90deg, #5125e9, #702df0);
     color: #ffffff;
@@ -53,6 +53,19 @@
     color: #ffffff;
 }
 
+.nav-logout {
+    background: linear-gradient(90deg, #dc3545, #e74c3c);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+}
+
+.nav-logout:hover {
+    background: linear-gradient(90deg, #bb2d3b, #c0392b);
+    color: #ffffff;
+}
 /* Mobile Responsive */
 @media (max-width: 991px) {
 

@@ -19,6 +19,21 @@ class CustomUserAdmin(UserAdmin):
     # Filter users based on account permissions and status.
     list_filter = ('is_active', 'is_staff', 'is_superuser')
 
+    # Fields displayed when adding a new user.
+    add_fieldsets = (
+        (None, {
+            'classes': ('wide',),
+            'fields': (
+                'email',
+                'first_name',
+                'last_name',
+                'password1',
+                'password2',
+            ),
+        }),
+    )
+
+    # Fields displayed when viewing or editing a user.
     fieldsets = (
         ('Personal Information', {
             'fields': ('email', 'first_name', 'last_name', 'profile_photo')

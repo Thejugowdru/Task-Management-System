@@ -1,3 +1,4 @@
+from .models import Category
 from rest_framework import serializers
 from .models import Category, Task
 from django.db.models import Q
@@ -29,36 +30,99 @@ class CategorySerializer(serializers.ModelSerializer):
         return value
 
 
-class TaskSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Task
-        fields = "__all__"
-        read_only_fields = ["id", "user", "created_at", "updated_at"]
+class CategoryWithTaskCountSerializer(serializers.ModelSerializer):
 
-    def validate_category(self, value):
-        if value and value.user != self.context["request"].user:
+    task_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Category
+        fields = [
+            "id",
+            "name",
+            "description",
+            "task_count",
+            "user",
+            "created_at",
+            "updated_at"
+        ]
+
+        read_only_fields = [
+            "id",
+            "name",
+            "description",
+            "task_count",
+            "user",
+            "created_at",
+            "updated_at"
+        ]
+
+    def validate_name(self, value):
+        user = self.context["request"].user
+
+        queryset = Category.objects.filter(
+            user=user,
+            name__iexact=value
+        )
+
+        # Exclude current category during update
+        if self.instance:
+            queryset = queryset.exclude(
+                pk=self.instance.pk
+            )
+
+        if queryset.exists():
             raise serializers.ValidationError(
-                "You cannot assign another user's category."
+                "You already have a category with this name."
             )
 
         return value
 
+
+class TaskSerializer(serializers.ModelSerializer):
+
+    category = serializers.PrimaryKeyRelatedField(
+        queryset=Category.objects.none(),
+        required=False,
+        allow_null=True
+    )
+
+    category_name = serializers.CharField(
+        source="category.name",
+        read_only=True
+    )
+
+    class Meta:
+        model = Task
+        fields = "__all__"
+        read_only_fields = [
+            "id", "user", "created_at", "updated_at"
+        ]
+
+    def get_fields(self):
+        fields = super().get_fields()
+
+        request = self.context.get("request")
+
+        if request and request.user.is_authenticated:
+            fields["category"].queryset = Category.objects.filter(
+                user=request.user
+            )
+
+        return fields
+
     def validate(self, attrs):
         user = self.context["request"].user
 
-        # Get title from request or existing instance
         title = attrs.get(
             "title",
             self.instance.title if self.instance else None
         )
 
-        # Get status from request or existing instance
         status = attrs.get(
             "status",
             self.instance.status if self.instance else Task.STATUS[0][0]
         )
 
-        # Check duplicates only for active tasks
         if status.casefold() != "completed":
 
             queryset = Task.objects.filter(
@@ -68,11 +132,8 @@ class TaskSerializer(serializers.ModelSerializer):
                 status__iexact="Completed"
             )
 
-            # Exclude current task during updates
             if self.instance:
-                queryset = queryset.exclude(
-                    pk=self.instance.pk
-                )
+                queryset = queryset.exclude(pk=self.instance.pk)
 
             if queryset.exists():
                 raise serializers.ValidationError({

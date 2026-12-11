@@ -1,6 +1,8 @@
+
 /* =========================================================
    TASKMANAGER — ADD NEW TASK
-   Responsive desktop, tablet and mobile styles
+   Matching My Tasks & Dashboard Header
+   Responsive Desktop, Tablet and Mobile
 ========================================================= */
 
 .tm-add-layout,
@@ -8,28 +10,41 @@
   box-sizing: border-box;
 }
 
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
 .tm-add-layout {
   --tm-add-sidebar-width: 176px;
+
   display: flex;
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: clip;
+
   background: #f7f8ff;
   color: #111827;
 }
 
-/* Sidebar */
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
 .tm-add-sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 1000;
+
   display: flex;
   flex-direction: column;
+
   width: var(--tm-add-sidebar-width);
   min-height: 100vh;
   min-height: 100svh;
+
   padding: 15px 10px;
+
   background: linear-gradient(180deg, #172238, #111c30);
   color: #fff;
 }
@@ -38,13 +53,16 @@
   display: flex;
   align-items: center;
   gap: 9px;
+
   min-height: 36px;
   padding: 0 9px;
   margin-bottom: 24px;
+
   color: #fff;
   font-size: 17px;
   font-weight: 750;
   letter-spacing: -.4px;
+
   text-decoration: none;
   white-space: nowrap;
 }
@@ -63,12 +81,16 @@
   display: flex;
   align-items: center;
   gap: 14px;
+
   min-height: 39px;
   padding: 8px 13px;
+
   border-radius: 9px;
+
   color: #f4f6ff;
   font-size: 14px;
   font-weight: 500;
+
   text-decoration: none;
   transition: background .2s ease;
 }
@@ -76,6 +98,7 @@
 .tm-add-nav-link i {
   width: 21px;
   flex: 0 0 21px;
+
   font-size: 18px;
   text-align: center;
 }
@@ -91,43 +114,127 @@
   box-shadow: 0 4px 12px rgba(77,47,205,.25);
 }
 
-/* Main area and topbar */
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
 .tm-add-main {
   width: calc(100% - var(--tm-add-sidebar-width));
   min-width: 0;
+
   min-height: 100vh;
   min-height: 100svh;
+
   margin-left: var(--tm-add-sidebar-width);
+
   background: #f7f8ff;
 }
 
-.tm-add-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 58px;
-  padding: 8px 13px;
-  border-bottom: 1px solid #e8ebf5;
-  background: rgba(255,255,255,.56);
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.tm-add-content {
+  width: 100%;
+  padding: 14px 16px 30px 14px;
 }
 
-.tm-add-topbar-actions {
+/* =========================================================
+   PAGE HEADER
+   Same alignment as My Tasks and Dashboard
+========================================================= */
+
+.tm-add-page-header {
   display: flex;
-  align-items: center;
-  gap: 19px;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+  width: 100%;
+
+  margin-bottom: 20px;
 }
 
-.tm-add-notification {
-  position: relative;
+.tm-add-page-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.tm-add-page-title h1 {
+  margin: 0;
+
+  color: #101010;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.tm-add-page-title p {
+  margin: 3px 0 0;
+
+  color: #172238;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Back button */
+
+.tm-add-back {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
+  width: 28px;
+  height: 32px;
+  flex-shrink: 0;
+
+  color: #172238;
+  font-size: 21px;
+
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.tm-add-back:hover {
+  color: #5526ed;
+}
+
+/* Header actions */
+
+.tm-add-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 19px;
+  flex-shrink: 0;
+
+  padding-top: 2px;
+}
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.tm-add-notification {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   width: 28px;
   height: 36px;
+
   padding: 0;
   border: 0;
+
   background: transparent;
   color: #172238;
+
   font-size: 22px;
   cursor: pointer;
 }
@@ -136,26 +243,38 @@
   position: absolute;
   top: 3px;
   right: 0;
+
   width: 9px;
   height: 9px;
+
   border: 1px solid #fff;
   border-radius: 50%;
+
   background: #ef3340;
 }
+
+/* =========================================================
+   PROFILE DROPDOWN SUPPORT
+========================================================= */
 
 .tm-add-user {
   display: flex;
   align-items: center;
   gap: 8px;
+
   min-height: 40px;
   padding: 4px 10px 4px 5px;
+
   border: 1px solid #edf0f8;
   border-radius: 24px;
+
   background: rgba(255,255,255,.9);
   box-shadow: 0 3px 12px rgba(35,48,90,.06);
+
   color: #111;
   font-size: 13px;
   font-weight: 650;
+
   white-space: nowrap;
   cursor: pointer;
 }
@@ -164,11 +283,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   width: 30px;
   height: 30px;
+
   border-radius: 50%;
+
   background: linear-gradient(145deg,#dceaff,#a8c8f5);
   color: #294a79;
+
   font-size: 21px;
 }
 
@@ -176,55 +299,52 @@
   font-size: 10px;
 }
 
-/* Form card */
-.tm-add-content {
-  padding: 0 8px 30px 12px;
-}
+/* =========================================================
+   ADD TASK FORM CARD
+========================================================= */
 
 .tm-add-card {
   width: 100%;
+
   margin-top: 0;
-  padding: 14px 24px 20px;
+  padding: 20px 24px 20px;
+
   border: 1px solid #e1e6f4;
   border-radius: 13px;
+
   background: rgba(255,255,255,.72);
   box-shadow: 0 4px 12px rgba(31,45,90,.08);
 }
+
+/* =========================================================
+   FORM HEADING
+========================================================= */
 
 .tm-add-card-heading {
   display: flex;
   align-items: center;
   gap: 16px;
+
   margin-bottom: 21px;
 }
 
 .tm-add-card-heading h1 {
   margin: 0;
+
   color: #101010;
   font-size: clamp(23px, 2.2vw, 28px);
   font-weight: 800;
   letter-spacing: -.7px;
 }
 
-.tm-add-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 30px;
-  color: #172238;
-  font-size: 21px;
-  text-decoration: none;
-}
+/* =========================================================
+   FORM FIELDS
+========================================================= */
 
-.tm-add-back:hover {
-  color: #5526ed;
-}
-
-/* Fields */
 .tm-add-field {
   display: flex;
   flex-direction: column;
+
   min-width: 0;
   gap: 5px;
 }
@@ -239,39 +359,58 @@
   color: #ef252f;
 }
 
+/* Inputs, textarea and selects */
+
 .tm-add-field input,
 .tm-add-field textarea,
 .tm-add-field select {
   width: 100%;
   min-width: 0;
+
   border: 1px solid #cbd4e7;
   border-radius: 8px;
+
   outline: 0;
+
   background: rgba(255,255,255,.65);
   color: #26334e;
+
   font-family: inherit;
   font-size: 13px;
+
   box-shadow: 0 1px 2px rgba(25,40,80,.03);
-  transition: border-color .2s ease, box-shadow .2s ease;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease;
 }
+
+/* Input and select */
 
 .tm-add-field input,
 .tm-add-field select {
-  min-height: 34px;
-  padding: 6px 12px;
+  min-height: 36px;
+  padding: 7px 12px;
 }
 
+/* Textarea */
+
 .tm-add-field textarea {
-  min-height: 64px;
-  padding: 8px 12px;
+  min-height: 75px;
+  padding: 9px 12px;
+
   resize: vertical;
 }
+
+/* Placeholders */
 
 .tm-add-field input::placeholder,
 .tm-add-field textarea::placeholder {
   color: #596782;
   opacity: 1;
 }
+
+/* Focus */
 
 .tm-add-field input:focus,
 .tm-add-field textarea:focus,
@@ -280,32 +419,49 @@
   box-shadow: 0 0 0 3px rgba(105,64,237,.1);
 }
 
+/* =========================================================
+   FIELD SPACING
+========================================================= */
+
 .tm-add-title-field {
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
 
 .tm-add-description-field {
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
+
+/* =========================================================
+   CATEGORY / PRIORITY / STATUS GRID
+========================================================= */
 
 .tm-add-select-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+
   gap: 23px;
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
+
+/* =========================================================
+   DUE DATE
+========================================================= */
 
 .tm-add-due-field {
-  width: min(242px, 100%);
+  width: min(260px, 100%);
 }
 
-/* Form buttons */
+/* =========================================================
+   FORM BUTTONS
+========================================================= */
+
 .tm-add-form-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .tm-add-cancel-btn,
@@ -313,18 +469,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 111px;
-  min-height: 36px;
+
+  min-width: 115px;
+  min-height: 38px;
+
   padding: 8px 17px;
+
   border: 0;
   border-radius: 8px;
+
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+
   text-decoration: none;
   cursor: pointer;
-  transition: background .2s ease, transform .2s ease;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
 }
+
+/* Cancel */
 
 .tm-add-cancel-btn {
   background: #e5e8f0;
@@ -336,8 +502,11 @@
   color: #17213b;
 }
 
+/* Save */
+
 .tm-add-save-btn {
-  min-width: 137px;
+  min-width: 145px;
+
   background: linear-gradient(100deg,#5526ed,#6238ed);
   color: #fff;
 }
@@ -347,127 +516,845 @@
   background: #4820d2;
 }
 
-/* Tablet */
+/* =========================================================
+   TABLET
+========================================================= */
+
 @media (max-width: 991.98px) {
-  .tm-add-layout { --tm-add-sidebar-width: 72px; }
-  .tm-add-sidebar { align-items: center; padding-inline: 8px; }
-  .tm-add-brand { justify-content: center; padding: 0; }
+
+  .tm-add-layout {
+    --tm-add-sidebar-width: 72px;
+  }
+
+  .tm-add-sidebar {
+    align-items: center;
+    padding-inline: 8px;
+  }
+
+  .tm-add-brand {
+    justify-content: center;
+    padding: 0;
+  }
+
   .tm-add-brand span,
-  .tm-add-nav-link span { display: none; }
-  .tm-add-nav-link { justify-content: center; width: 52px; padding: 8px; }
-  .tm-add-nav-link i { width: auto; flex-basis: auto; font-size: 20px; }
-  .tm-add-card { padding-inline: 20px; }
-  .tm-add-select-grid { gap: 13px; }
+  .tm-add-nav-link span {
+    display: none;
+  }
+
+  .tm-add-nav-link {
+    justify-content: center;
+
+    width: 52px;
+    padding: 8px;
+  }
+
+  .tm-add-nav-link i {
+    width: auto;
+    flex-basis: auto;
+
+    font-size: 20px;
+  }
+
+  .tm-add-content {
+    padding: 14px 12px 25px;
+  }
+
+  .tm-add-page-title h1 {
+    font-size: 28px;
+  }
+
+  .tm-add-card {
+    padding-inline: 20px;
+  }
+
+  .tm-add-select-grid {
+    gap: 13px;
+  }
 }
 
-/* Mobile */
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 575.98px) {
-  .tm-add-layout { display: flex; flex-direction: column; }
+
+  /* Main layout */
+
+  .tm-add-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Sidebar */
+
   .tm-add-sidebar {
     position: sticky;
     inset: 0 0 auto;
+
     width: 100%;
     min-height: auto;
     height: auto;
+
     padding: 7px 10px;
     overflow: hidden;
   }
+
   .tm-add-brand {
     justify-content: flex-start;
+
     min-height: 29px;
     margin: 0 0 6px;
     padding-inline: 3px;
+
     font-size: 16px;
   }
-  .tm-add-brand span { display: inline; }
-  .tm-add-brand i { font-size: 21px; }
+
+  .tm-add-brand span {
+    display: inline;
+  }
+
+  .tm-add-brand i {
+    font-size: 21px;
+  }
+
   .tm-add-nav {
     flex-direction: row;
+
     gap: 5px;
     width: 100%;
+
     overflow-x: auto;
     overflow-y: hidden;
+
     padding-bottom: 2px;
     scrollbar-width: thin;
   }
+
   .tm-add-nav-link {
     justify-content: center;
+
     flex: 0 0 auto;
+
     width: auto;
     min-width: 43px;
     min-height: 36px;
+
     padding: 6px 10px;
     gap: 6px;
   }
-  .tm-add-nav-link span { display: inline; font-size: 11px; }
-  .tm-add-nav-link i { font-size: 16px; }
 
-  .tm-add-main { width: 100%; min-height: 0; margin-left: 0; }
-  .tm-add-topbar { min-height: 48px; padding: 6px 12px; }
-  .tm-add-topbar-actions { gap: 10px; }
-  .tm-add-user { min-height: 34px; gap: 6px; padding: 3px 8px 3px 4px; font-size: 11px; }
-  .tm-add-avatar { width: 26px; height: 26px; font-size: 18px; }
+  .tm-add-nav-link span {
+    display: inline;
+    font-size: 11px;
+  }
 
-  .tm-add-content { padding: 12px 10px 22px; }
-  .tm-add-card { padding: 17px 14px; border-radius: 11px; }
-  .tm-add-card-heading { gap: 11px; margin-bottom: 19px; }
-  .tm-add-card-heading h1 { font-size: 23px; }
-  .tm-add-back { font-size: 19px; }
-  .tm-add-field label { font-size: 12px; }
+  .tm-add-nav-link i {
+    font-size: 16px;
+  }
+
+  /* Main */
+
+  .tm-add-main {
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+  }
+
+  /* Content */
+
+  .tm-add-content {
+    padding: 14px 10px 22px;
+  }
+
+  /* Page header */
+
+  .tm-add-page-header {
+    align-items: flex-start;
+
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .tm-add-page-title {
+    gap: 8px;
+  }
+
+  .tm-add-page-title h1 {
+    font-size: 23px;
+    letter-spacing: -.5px;
+  }
+
+  .tm-add-page-title p {
+    font-size: 12px;
+  }
+
+  .tm-add-back {
+    width: 23px;
+    height: 30px;
+    font-size: 19px;
+  }
+
+  /* Header actions */
+
+  .tm-add-header-actions {
+    gap: 9px;
+    padding-top: 0;
+  }
+
+  .tm-add-notification {
+    width: 25px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  .tm-add-user {
+    min-height: 34px;
+
+    gap: 6px;
+    padding: 3px 8px 3px 4px;
+
+    font-size: 11px;
+  }
+
+  .tm-add-avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 18px;
+  }
+
+  /* Form card */
+
+  .tm-add-card {
+    padding: 17px 14px;
+    border-radius: 11px;
+  }
+
+  /* Form fields */
+
+  .tm-add-field label {
+    font-size: 12px;
+  }
+
   .tm-add-field input,
   .tm-add-field textarea,
-  .tm-add-field select { font-size: 12px; }
-  .tm-add-select-grid { grid-template-columns: 1fr; gap: 13px; }
-  .tm-add-due-field { width: 100%; }
-  .tm-add-form-actions { margin-top: 20px; }
+  .tm-add-field select {
+    font-size: 12px;
+  }
+
+  /* Select grid */
+
+  .tm-add-select-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  /* Due date */
+
+  .tm-add-due-field {
+    width: 100%;
+  }
+
+  /* Buttons */
+
+  .tm-add-form-actions {
+    margin-top: 20px;
+  }
+
   .tm-add-cancel-btn,
-  .tm-add-save-btn { min-width: 0; flex: 1; min-height: 40px; }
+  .tm-add-save-btn {
+    min-width: 0;
+    flex: 1;
+    min-height: 40px;
+  }
 }
 
-/* Narrow phones */
+/* =========================================================
+   NARROW PHONES
+========================================================= */
+
 @media (max-width: 360px) {
-  .tm-add-content { padding-inline: 8px; }
-  .tm-add-card { padding-inline: 12px; }
-  .tm-add-card-heading h1 { font-size: 21px; }
-  .tm-add-nav-link { padding-inline: 8px; }
-  .tm-add-nav-link span { font-size: 10px; }
-  .tm-add-user-name { max-width: 66px; overflow: hidden; text-overflow: ellipsis; }
+
+  .tm-add-content {
+    padding-inline: 8px;
+  }
+
+  .tm-add-page-title {
+    gap: 6px;
+  }
+
+  .tm-add-page-title h1 {
+    font-size: 20px;
+  }
+
+  .tm-add-page-title p {
+    font-size: 11px;
+  }
+
+  .tm-add-header-actions {
+    gap: 5px;
+  }
+
+  .tm-add-card {
+    padding-inline: 12px;
+  }
+
+  .tm-add-nav-link {
+    padding-inline: 8px;
+  }
+
+  .tm-add-nav-link span {
+    font-size: 10px;
+  }
+
+  .tm-add-user-name {
+    max-width: 66px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
-/* Keyboard accessibility */
+/* =========================================================
+   ACTIVE SIDEBAR ITEM
+   Add Task belongs to My Tasks
+========================================================= */
+
+.tm-add-layout .tm-add-nav-link[href="/tasks"] {
+  color: #fff;
+
+  background: linear-gradient(100deg, #7048f5, #5936e8);
+
+  box-shadow: 0 4px 12px rgba(77,47,205,.25);
+}
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+========================================================= */
+
 .tm-add-layout a:focus-visible,
 .tm-add-layout button:focus-visible,
 .tm-add-layout input:focus-visible,
 .tm-add-layout textarea:focus-visible,
 .tm-add-layout select:focus-visible {
+
   outline: 3px solid rgba(105,64,237,.3);
   outline-offset: 2px;
 }
 
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
   .tm-add-layout *,
   .tm-add-layout *::before,
   .tm-add-layout *::after {
+
     transition-duration: .01ms !important;
   }
 }
 
-/* Shared sidebar active item: Add Task belongs to My Tasks */
-.tm-add-layout .tm-add-nav-link[href="/tasks"] {
-    color: #fff;
-    background: linear-gradient(100deg, #7048f5, #5936e8);
-    box-shadow: 0 4px 12px rgba(77, 47, 205, .25);
+/* ============================================================
+   TASKMANAGER — CONSISTENT MOBILE APP HEADER
+   CSS only. Shared structure for all authenticated pages.
+   ============================================================ */
+@media (max-width: 575.98px) {
+  :root {
+    --tm-mobile-header-height: 56px;
+    --tm-mobile-page-gutter: 13px;
+  }
+
+  /* Keep the page canvas full-width; do not add legacy sidebar offsets. */
+  .tm-dashboard-main,
+  .tm-tasks-main,
+  .tm-categories-main,
+  .tm-add-main,
+  .tm-details-main,
+  .tm-profile-main {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: var(--tm-mobile-header-height) 13px 28px !important;
+  }
+
+  /* First row: fixed hamburger at left, notification + profile at right. */
+  .tm-sidebar-toggle-button {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    right: auto !important;
+    z-index: 1402 !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+  }
+
+  .tm-topbar-actions,
+  .tm-tasks-topbar-actions,
+  .tm-categories-topbar-actions,
+  .tm-add-header-actions,
+  .tm-details-topbar-actions,
+  .tm-profile-topbar-actions,
+  .tm-details-page-header .tm-details-topbar-actions {
+    position: fixed !important;
+    top: 13px !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 1401 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    width: auto !important;
+    max-width: calc(100vw - 76px) !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .tm-profile-dropdown {
+    position: relative !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    z-index: 1403 !important;
+  }
+
+  .tm-profile-trigger {
+    max-width: 100% !important;
+    white-space: nowrap !important;
+  }
+
+  /* Second row: consistent heading position and left alignment. */
+  .tm-topbar,
+  .tm-tasks-topbar,
+  .tm-categories-topbar,
+  .tm-add-page-header,
+  .tm-details-page-header,
+  .tm-profile-topbar {
+    position: relative !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .tm-welcome,
+  .tm-tasks-welcome,
+  .tm-categories-welcome {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+            margin: 8px 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .tm-welcome h1,
+  .tm-tasks-welcome h1,
+  .tm-categories-welcome h1,
+  .tm-add-page-title h1,
+  .tm-details-heading h1 {
+    margin: 0 0 4px !important;
+    text-align: left !important;
+    font-size: 25px !important;
+    line-height: 1.18 !important;
+    letter-spacing: -.6px !important;
+  }
+
+  .tm-welcome p,
+  .tm-tasks-welcome p,
+  .tm-categories-welcome p,
+  .tm-add-page-title p {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Keep content gutters identical on all pages. */
+  .tm-dashboard-main > .tm-overview-content,
+  .tm-tasks-content,
+  .tm-categories-content,
+  .tm-add-content,
+  .tm-details-content,
+  .tm-profile-content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    
+  }
+
+  /* Add/Edit task title and back arrow remain on the heading row. */
+  .tm-add-page-title {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tm-add-back,
+  .tm-details-back {
+    flex: 0 0 28px !important;
+    margin-top: 1px !important;
+  }
+
+  .tm-details-heading {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .tm-details-heading-left {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  /* Dashboard and My Tasks content begins at the same vertical position. */
+  .tm-topbar,
+  .tm-tasks-topbar,
+  .tm-categories-topbar {
+    margin-bottom: 16px !important;
+    padding: 0 !important;
+  }
+
+  .tm-tasks-content-actions {
+    margin-top: 0 !important;
+  }
+
+  /* Never let the fixed header controls become part of the scroll area. */
+  .tm-dashboard-layout,
+  .tm-tasks-layout,
+  .tm-categories-layout,
+  .tm-add-layout,
+  .tm-details-layout {
+    overflow-x: clip !important;
+  }
+
+  /* Drawer-open state: show the drawer close X, hide floating hamburger. */
+  .tm-sidebar-toggle-input:checked ~ .tm-sidebar-toggle-button {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Desktop/tablet retain the existing page layouts. */
+
+/* =========================================================
+   DASHBOARD LAYOUT PARITY — ADD / CREATE TASK PAGE
+   Layout-only overrides. No React or form behavior changes.
+========================================================= */
+.tm-add-layout {
+  --tm-add-sidebar-width: 182px;
+  background: #f7f8ff;
+}
+
+.tm-add-main {
+  width: calc(100% - var(--tm-add-sidebar-width));
+  margin-left: var(--tm-add-sidebar-width);
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 17px 12px 32px 18px;
+  background: radial-gradient(ellipse at 72% 5%, rgba(225,224,255,.55), transparent 38%), #f7f8ff;
+}
+
+.tm-add-content {
+  width: 100%;
+  padding: 0;
+}
+
+.tm-add-page-header {
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.tm-add-header-actions {
+  gap: 18px;
+  padding-top: 0;
+}
+
+/* Category Select */
+.tm-category-select__control {
+  min-height: 40px !important;
+  height: 40px !important;
+  border: 1px solid #ced7e8 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tm-category-select__control:hover {
+  border-color: #7048f5 !important;
+}
+
+.tm-category-select__control--is-focused {
+  border-color: #7048f5 !important;
+  box-shadow: 0 0 0 3px rgba(112, 72, 245, 0.12) !important;
+}
+
+/* Selected value and input */
+.tm-category-select__value-container {
+  height: 38px;
+  padding: 0 12px !important;
+  gap: 4px;
+}
+
+.tm-category-select__input-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #24324b !important;
+}
+
+.tm-category-select__input {
+  color: #24324b !important;
+}
+
+.tm-category-select__placeholder {
+  color: #718096 !important;
+  margin: 0 !important;
+}
+
+.tm-category-select__single-value {
+  color: #24324b !important;
+  margin: 0 !important;
+  font-weight: 400;
+}
+
+/* Dropdown indicators */
+.tm-category-select__indicators {
+  height: 38px;
+}
+
+.tm-category-select__indicator-separator {
+  background-color: #ced7e8 !important;
+  margin: 8px 0 !important;
+}
+
+.tm-category-select__dropdown-indicator,
+.tm-category-select__clear-indicator {
+  padding: 8px !important;
+  color: #64748b !important;
+}
+
+.tm-category-select__dropdown-indicator:hover,
+.tm-category-select__clear-indicator:hover {
+  color: #7048f5 !important;
+}
+
+/* Dropdown menu */
+.tm-category-select__menu {
+  z-index: 100 !important;
+  margin-top: 5px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(36, 50, 75, 0.12) !important;
+}
+
+.tm-category-select__menu-list {
+  max-height: 220px !important;
+  padding: 5px !important;
+}
+
+/* Dropdown options */
+.tm-category-select__option {
+  padding: 10px 12px !important;
+  border-radius: 5px !important;
+  font-size: 14px;
+  color: #24324b !important;
+  background-color: #ffffff !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tm-category-select__option--is-focused {
+  background-color: #f0ebff !important;
+}
+
+.tm-category-select__option--is-selected {
+  background-color: #7048f5 !important;
+  color: #ffffff !important;
+}
+
+.tm-category-select__option:active {
+  background-color: #e5ddff !important;
+}
+
+/* No categories message */
+.tm-category-select__menu-notice {
+  padding: 12px !important;
+  color: #718096 !important;
+  font-size: 13px;
+}
+
+/* Disabled state */
+.tm-category-select__control--is-disabled {
+  background-color: #f1f5f9 !important;
+  cursor: not-allowed;
+}
+
+/* Remove unwanted outline around React Select search input */
+.tm-category-select__input-container,
+.tm-category-select__input-container:focus-within {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.tm-category-select__input-container input,
+.tm-category-select__input input {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Prevent browser focus styling on the inner input */
+.tm-category-select__input-container input:focus {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 
-/* Active navigation item per page layout */
-.tm-categories-layout .tm-categories-nav-link[href="/categories"],
-.tm-categories-layout .tm-add-nav-link[href="/categories"] {
-    color: #fff;
-    background: linear-gradient(100deg, #7048f5, #5936e8);
+@media (max-width: 1199.98px) {
+  .tm-add-main { padding-inline: 14px; }
 }
-.tm-dashboard .tm-nav-link[href="/dashboard"],
-.tm-add-layout .tm-add-nav-link[href="/tasks"] {
-    color: #fff;
-    background: linear-gradient(100deg, #7048f5, #5936e8);
+
+@media (max-width: 991.98px) {
+  .tm-add-layout { --tm-add-sidebar-width: 76px; }
+  .tm-add-main { padding: 16px; }
+}
+
+@media (max-width: 575.98px) {
+  /* Keep the shared fixed mobile controls and second-row heading intact. */
+  .tm-add-layout { --tm-add-sidebar-width: 0px; }
+  .tm-add-main {
+    width: 100% !important;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 56px 0 28px !important;
+  }
+  .tm-add-content {
+    width: 100%;
+    padding: 0 0 24px !important;
+  }
+  .tm-add-page-header {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 6px 0 0;
+  }
+  .tm-add-page-title {
+    align-items: flex-start;
+    gap: 9px;
+    width: 100%;
+  }
+  .tm-add-page-title h1 {
+    font-size: 25px;
+    line-height: 1.18;
+    letter-spacing: -.6px;
+  }
+  .tm-add-page-title p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .tm-add-header-actions {
+    position: fixed !important;
+    top: 13px !important;
+    right: 12px !important;
+    z-index: 1401 !important;
+  }
+}
+
+
+/* =========================================================
+   ADD TASK FORM - UPDATED FIELD LAYOUT
+   Desktop: two columns for paired fields
+   Mobile: one field per row
+========================================================= */
+
+/* Priority + Status / Category + Due Date */
+.tm-add-two-column-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+  width: 100%;
+  margin-bottom: 17px;
+}
+
+/* Keep each field within its grid column */
+.tm-add-two-column-grid .tm-add-field {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Override the original fixed due-date width inside the grid */
+.tm-add-two-column-grid .tm-add-due-field {
+  width: 100%;
+}
+
+/* Mobile: stack every field vertically */
+@media (max-width: 575.98px) {
+  .tm-add-two-column-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    margin-bottom: 17px;
+  }
+
+  .tm-add-two-column-grid .tm-add-field,
+  .tm-add-two-column-grid .tm-add-due-field {
+    width: 100%;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 360px) {
+  .tm-add-two-column-grid {
+    gap: 12px;
+  }
+}
+
+
+/* =========================================================
+   LARGE SCREENS - REDUCE ADD TASK CARD WIDTH
+   Keep the page header unchanged; center the form card.
+========================================================= */
+
+@media (min-width: 1200px) {
+  .tm-add-card {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Slightly wider card on very large displays */
+@media (min-width: 1600px) {
+  .tm-add-card {
+    max-width: 1240px;
+  }
 }

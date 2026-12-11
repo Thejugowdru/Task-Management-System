@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar';
 import ProfileDropdown from '../components/ProfileDropdown';
 
 const Dashboard = () => {
+  const user = JSON.parse(localStorage.getItem("user"));
   return (
     <div className="tm-dashboard">
       {/* Sidebar */}
@@ -17,7 +18,7 @@ const Dashboard = () => {
         <header className="tm-topbar">
           <div className="tm-welcome">
             <h1>Dashboard</h1>
-            <p>Welcome back, Theju! <span>👋</span></p>
+            <p>Welcome back, {user?.first_name} {user?.last_name} {!user&&"User"} ! <span>👋</span></p>
           </div>
 
           <div className="tm-topbar-actions">
