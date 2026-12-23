@@ -1,173 +1,113 @@
-
-import React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import '../assets/css/dashboard.css';
 import Sidebar from '../components/Sidebar';
 import ProfileDropdown from '../components/ProfileDropdown';
+import Loading from '../components/Loading';
+import axiosInstance from '../axiosInterceptor';
+import { useContext } from 'react';
+import { AuthContext } from '../AuthProvider';
+
+const emptySummary = { total_tasks: 0, completed: 0, pending: 0, in_progress: 0, high_priority_tasks: [] };
+const formatDueDate = (value) => value ? new Date(value).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'No due date';
 
 const Dashboard = () => {
-  const user = JSON.parse(localStorage.getItem("user"));
+  const { user } = useContext(AuthContext);
+  const [summary, setSummary] = useState(emptySummary);
+  const [loading, setLoading] = useState(true);
+
+  const fetchSummary = useCallback(async () => {
+    try {
+      const { data } = await axiosInstance.get('tasks/dashboard-summary/');
+      setSummary({ ...emptySummary, ...data });
+    } catch (error) {
+      toast.error(error.response?.data?.detail || 'Unable to load dashboard summary.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { fetchSummary(); }, [fetchSummary]);
+
+  const total = Number(summary.total_tasks) || 0;
+  const stats = [
+    { label: 'Total Tasks', value: total, icon: 'bi-card-checklist', color: 'blue' },
+    { label: 'Completed', value: summary.completed, icon: 'bi-check-lg', color: 'green' },
+    { label: 'Pending', value: summary.pending, icon: 'bi-clock', color: 'orange' },
+    { label: 'In Progress', value: summary.in_progress, icon: 'bi-arrow-repeat', color: 'purple' },
+  ];
+  const chartStyle = useMemo(() => {
+    if (!total) return { background: 'conic-gradient(#e9edf3 0% 100%)' };
+    const completed = (summary.completed / total) * 100;
+    const pending = (summary.pending / total) * 100;
+    const progress = (summary.in_progress / total) * 100;
+    return { background: `conic-gradient(#22a06b 0% ${completed}%, #f0a23b ${completed}% ${completed + pending}%, #8064d8 ${completed + pending}% ${completed + pending + progress}%, #e9edf3 ${completed + pending + progress}% 100%)` };
+  }, [summary, total]);
+
+  if (loading) return <Loading />;
+
   return (
     <div className="tm-dashboard">
-      {/* Sidebar */}
       <Sidebar />
-
-      {/* Main Content */}
       <main className="tm-dashboard-main">
-
-        {/* Topbar */}
         <header className="tm-topbar">
           <div className="tm-welcome">
             <h1>Dashboard</h1>
-            <p>Welcome back, {user?.first_name} {user?.last_name} {!user&&"User"} ! <span>👋</span></p>
+            <p>Welcome back, {`${user?.first_name || ''} ${user?.last_name || ''}`.trim() || 'User'}! <span>👋</span></p>
           </div>
-
           <div className="tm-topbar-actions">
-            <button type="button" className="tm-notification" aria-label="Notifications">
-              <i className="bi bi-bell"></i>
-              <span className="tm-notification-dot"></span>
-            </button>
-
+            <button type="button" className="tm-notification" aria-label="Notifications"><i className="bi bi-bell"></i><span className="tm-notification-dot"></span></button>
             <ProfileDropdown />
           </div>
         </header>
 
-        {/* Summary Cards */}
         <section className="tm-summary-grid" aria-label="Task summary">
-
-          <article className="tm-summary-card">
-            <div className="tm-summary-icon blue">
-              <i className="bi bi-card-checklist"></i>
-            </div>
-            <div className="tm-summary-copy">
-              <p>Total Tasks</p>
-              <strong>24</strong>
-            </div>
-          </article>
-
-          <article className="tm-summary-card">
-            <div className="tm-summary-icon green">
-              <i className="bi bi-check-lg"></i>
-            </div>
-            <div className="tm-summary-copy">
-              <p>Completed</p>
-              <strong>10</strong>
-            </div>
-          </article>
-
-          <article className="tm-summary-card">
-            <div className="tm-summary-icon orange">
-              <i className="bi bi-clock"></i>
-            </div>
-            <div className="tm-summary-copy">
-              <p>Pending</p>
-              <strong>8</strong>
-            </div>
-          </article>
-
-          <article className="tm-summary-card">
-            <div className="tm-summary-icon purple">
-              <i className="bi bi-arrow-repeat"></i>
-            </div>
-            <div className="tm-summary-copy">
-              <p>In Progress</p>
-              <strong>6</strong>
-            </div>
-          </article>
-
+          {stats.map((item) => (
+            <article className="tm-summary-card" key={item.label}>
+              <div className={`tm-summary-icon ${item.color}`}><i className={`bi ${item.icon}`}></i></div>
+              <div className="tm-summary-copy"><p>{item.label}</p><strong>{item.value}</strong></div>
+            </article>
+          ))}
         </section>
 
-        {/* Dashboard Panels */}
         <section className="tm-dashboard-panels">
-
-          {/* Task Overview */}
           <article className="tm-panel tm-overview-panel">
             <h2>Task Overview</h2>
-
             <div className="tm-overview-content">
-              <div
-                className="tm-donut-chart"
-                role="img"
-                aria-label="24 tasks: 10 completed, 8 pending, 6 in progress"
-              >
-                <div className="tm-donut-center">
-                  <strong>24</strong>
-                  <span>Tasks</span>
-                </div>
+              <div className="tm-donut-chart" style={chartStyle} role="img" aria-label={`${total} total tasks`}>
+                <div className="tm-donut-center"><strong>{total}</strong><span>Tasks</span></div>
               </div>
-
               <div className="tm-chart-legend">
-
-                <div className="tm-legend-row">
-                  <span className="tm-legend-dot completed"></span>
-                  <span className="tm-legend-label">Completed (10)</span>
-                  <strong>42%</strong>
-                </div>
-
-                <div className="tm-legend-row">
-                  <span className="tm-legend-dot pending"></span>
-                  <span className="tm-legend-label">Pending (8)</span>
-                  <strong>33%</strong>
-                </div>
-
-                <div className="tm-legend-row">
-                  <span className="tm-legend-dot progress"></span>
-                  <span className="tm-legend-label">In Progress (6)</span>
-                  <strong>25%</strong>
-                </div>
-
+                {[
+                  ['completed', 'Completed', summary.completed],
+                  ['pending', 'Pending', summary.pending],
+                  ['progress', 'In Progress', summary.in_progress],
+                ].map(([key, label, value]) => (
+                  <div className="tm-legend-row" key={key}>
+                    <span className={`tm-legend-dot ${key}`}></span><span className="tm-legend-label">{label} ({value})</span>
+                    <strong>{total ? `${Math.round((value / total) * 100)}%` : '0%'}</strong>
+                  </div>
+                ))}
               </div>
             </div>
           </article>
 
-          {/* High Priority Tasks */}
           <article className="tm-panel tm-priority-panel">
-            <h2>
-              <i className="bi bi-fire"></i>
-              High-Priority Tasks
-            </h2>
-
+            <h2><i className="bi bi-fire"></i> High-Priority Tasks</h2>
             <div className="tm-priority-list">
-
-              <div className="tm-priority-item">
-                <span className="tm-priority-fire">
-                  <i className="bi bi-fire"></i>
-                </span>
-                <div className="tm-priority-details">
-                  <h3>Prepare project report</h3>
-                  <p>Due: 30 Nov 2026</p>
-                </div>
-                <span className="tm-priority-badge">High</span>
-              </div>
-
-              <div className="tm-priority-item">
-                <span className="tm-priority-fire">
-                  <i className="bi bi-fire"></i>
-                </span>
-                <div className="tm-priority-details">
-                  <h3>Database optimization</h3>
-                  <p>Due: 1 Dec 2026</p>
-                </div>
-                <span className="tm-priority-badge">High</span>
-              </div>
-
-              <div className="tm-priority-item">
-                <span className="tm-priority-fire">
-                  <i className="bi bi-fire"></i>
-                </span>
-                <div className="tm-priority-details">
-                  <h3>Client meeting</h3>
-                  <p>Due: 2 Dec 2026</p>
-                </div>
-                <span className="tm-priority-badge">High</span>
-              </div>
-
+              {summary.high_priority_tasks?.length ? summary.high_priority_tasks.map((task) => (
+                <Link to={`/tasks/${task.id}`} className="tm-priority-item" key={task.id}>
+                  <span className="tm-priority-fire"><i className="bi bi-fire"></i></span>
+                  <div className="tm-priority-details"><h3>{task.title}</h3><p>Due: {formatDueDate(task.due_date)}</p></div>
+                  <span className="tm-priority-badge">High</span>
+                </Link>
+              )) : <p className="tm-dashboard-empty">No active high-priority tasks.</p>}
             </div>
           </article>
-
         </section>
       </main>
     </div>
   );
 };
-
 export default Dashboard;

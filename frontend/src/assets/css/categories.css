@@ -1949,3 +1949,15 @@
         margin: 0 !important;
     }
 }
+
+/* API-driven category controls */
+.tm-categories-content-actions .tm-category-add-btn,
+.tm-category-actions button,
+.tm-category-modal-close,
+.tm-category-modal-actions button {
+  font: inherit;
+  cursor: pointer;
+}
+.tm-category-actions button { border: 0; background: transparent; }
+.tm-category-modal-close { border: 0; background: transparent; }
+.tm-category-modal-actions button:disabled { opacity: .6; cursor: not-allowed; }

@@ -398,3 +398,13 @@
 }
 
 /* Desktop/tablet retain the existing page layouts. */
+
+
+.tm-priority-item { color: inherit; text-decoration: none; }
+.tm-priority-item:hover .tm-priority-details h3 { color: #6238ed; }
+.tm-dashboard-empty { margin: 8px 0 0; color: #64708a; font-size: 13px; line-height: 1.5; }
+.tm-dashboard-empty a { color: #6238ed; font-weight: 650; text-decoration: none; }
+.tm-dashboard-empty a:hover { text-decoration: underline; }
+
+.tm-priority-item { text-decoration: none; color: inherit; }
+.tm-dashboard-empty { padding: 18px 0; color: #7b8492; }

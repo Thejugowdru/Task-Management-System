@@ -627,3 +627,54 @@
     pointer-events: none !important;
   }
 }
+
+
+/* =========================================================
+   FINAL MOBILE DRAWER LAYERING
+   Drawer and backdrop must cover page header controls.
+========================================================= */
+@media (max-width: 575.98px) {
+  .tm-sidebar-backdrop {
+    z-index: 1998 !important;
+  }
+
+  .tm-sidebar {
+    z-index: 2000 !important;
+  }
+
+  .tm-sidebar-toggle-button {
+    z-index: 1999 !important;
+  }
+
+  .tm-sidebar-toggle-input:checked ~ .tm-sidebar-backdrop {
+    z-index: 1999 !important;
+  }
+
+  .tm-sidebar-toggle-input:checked ~ .tm-sidebar {
+    z-index: 2000 !important;
+  }
+}
+
+
+/* Final mobile drawer stacking: drawer and backdrop cover page controls. */
+@media (max-width: 575.98px) {
+    .tm-sidebar-backdrop {
+        z-index: 1390 !important;
+    }
+
+    .tm-sidebar {
+        z-index: 1400 !important;
+    }
+
+    .tm-sidebar-toggle-button {
+        z-index: 1401 !important;
+    }
+
+    .tm-sidebar-toggle-input:checked ~ .tm-sidebar-backdrop {
+        z-index: 1390 !important;
+    }
+
+    .tm-sidebar-toggle-input:checked ~ .tm-sidebar {
+        z-index: 1400 !important;
+    }
+}

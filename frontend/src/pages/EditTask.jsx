@@ -223,7 +223,7 @@ const EditTask = () => {
                 <div className="tm-add-field">
 
                   <label htmlFor="task-category">
-                    Category
+                    Category <span>*</span>
                   </label>
 
                   <Select
@@ -256,6 +256,83 @@ const EditTask = () => {
                     isSearchable
                     isClearable
                     noOptionsMessage={() => 'No categories found'}
+                    styles={{
+                      control: (base, state) => ({
+                        ...base,
+                        minHeight: '40px',
+                        height: '40px',
+                        borderRadius: '8px',
+                        borderColor: state.isFocused ? '#7048f5' : '#ced7e8',
+                        boxShadow: state.isFocused
+                          ? '0 0 0 3px rgba(112, 72, 245, 0.12)'
+                          : 'none',
+                        '&:hover': {
+                          borderColor: '#7048f5'
+                        },
+                        fontSize: '14px',
+                        cursor: 'pointer'
+                      }),
+                      valueContainer: (base) => ({
+                        ...base,
+                        padding: '0 12px',
+                        height: '40px'
+                      }),
+                      input: (base) => ({
+                        ...base,
+                        margin: 0,
+                        padding: 0,
+                        color: '#24324b',
+                        width: '100%'
+                      }),
+                      placeholder: (base) => ({
+                        ...base,
+                        color: '#718096'
+                      }),
+                      singleValue: (base) => ({
+                        ...base,
+                        color: '#24324b'
+                      }),
+                      indicatorsContainer: (base) => ({
+                        ...base,
+                        height: '40px'
+                      }),
+                      dropdownIndicator: (base) => ({
+                        ...base,
+                        color: '#64748b',
+                        padding: '8px'
+                      }),
+                      clearIndicator: (base) => ({
+                        ...base,
+                        padding: '8px'
+                      }),
+                      menu: (base) => ({
+                        ...base,
+                        zIndex: 20,
+                        borderRadius: '8px',
+                        overflow: 'hidden',
+                        boxShadow: '0 5px 18px rgba(0, 0, 0, 0.12)'
+                      }),
+                      menuList: (base) => ({
+                        ...base,
+                        padding: '5px'
+                      }),
+                      option: (base, state) => ({
+                        ...base,
+                        borderRadius: '5px',
+                        fontSize: '14px',
+                        padding: '10px 12px',
+                        backgroundColor: state.isSelected
+                          ? '#7048f5'
+                          : state.isFocused
+                            ? '#f0ebff'
+                            : '#ffffff',
+                        color: state.isSelected ? '#ffffff' : '#24324b',
+                        cursor: 'pointer',
+                        '&:active': {
+                          backgroundColor: '#e5ddff'
+                        }
+                      })
+                    }}
                   />
 
                   {errors.category && (
@@ -322,7 +399,7 @@ const EditTask = () => {
               <div className="tm-add-field tm-add-due-field">
 
                 <label htmlFor="task-due-date">
-                  Due Date & Time
+                  Due Date & Time <span>*</span>
                 </label>
 
                 <input
@@ -330,6 +407,7 @@ const EditTask = () => {
                   name="due_date"
                   type="datetime-local"
                   value={task.due_date ? task.due_date.slice(0, 16) : ''}
+                  required
                   onChange={handleOnChange}
                 />
 

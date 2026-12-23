@@ -1,6 +1,16 @@
 
-/* Navbar Theme */
+/* =====================================================
+   TASK MANAGER - PUBLIC NAVBAR
+===================================================== */
+
+
+/* Main Navbar */
+
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1060;
+
     background: #17213b;
     padding: 12px 0;
 }
@@ -11,7 +21,11 @@
     letter-spacing: 0.3px;
 }
 
-/* Navigation Links */
+
+/* =====================================================
+   DESKTOP NAVIGATION
+===================================================== */
+
 .navbar .nav-link {
     color: #ffffff;
     font-size: 15px;
@@ -24,8 +38,13 @@
     color: #a78bfa;
 }
 
-/* Login Button and Dashboard Button */
-.nav-login, .nav-dashboard {
+
+/* =====================================================
+   AUTHENTICATION BUTTONS
+===================================================== */
+
+.nav-login,
+.nav-dashboard {
     border: 1px solid #ffffff;
     color: #ffffff;
     font-weight: 500;
@@ -33,12 +52,12 @@
     border-radius: 8px;
 }
 
-.nav-login:hover, .nav-dashboard:hover {
+.nav-login:hover,
+.nav-dashboard:hover {
     background: #ffffff;
     color: #17213b;
 }
 
-/* Register Button and logout */
 .nav-register {
     background: linear-gradient(90deg, #5125e9, #702df0);
     color: #ffffff;
@@ -66,25 +85,23 @@
     background: linear-gradient(90deg, #bb2d3b, #c0392b);
     color: #ffffff;
 }
-/* Mobile Responsive */
-@media (max-width: 991px) {
 
-    .navbar .navbar-nav {
-        margin: 15px 0;
-    }
 
-    .navbar .nav-link {
-        margin: 5px 0;
-    }
+/* =====================================================
+   MOBILE BACKDROP
+===================================================== */
 
-    .nav-auth {
-        padding-bottom: 10px;
-    }
+.navbar-backdrop {
+    display: none;
 }
 
 
-/* MOBILE NAVIGATION DRAWER — slides over the page from the right */
+/* =====================================================
+   MOBILE NAVIGATION DRAWER
+===================================================== */
+
 @media (max-width: 991.98px) {
+
     .navbar {
         position: sticky;
         top: 0;
@@ -92,38 +109,88 @@
         min-height: 58px;
     }
 
-    .navbar .navbar-collapse {
+
+    /* Backdrop */
+
+    .navbar-backdrop {
+        display: block;
+
         position: fixed;
         top: 58px;
         right: 0;
         bottom: 0;
-        z-index: 1062;
-        display: block !important;
-        width: min(82vw, 320px);
-        height: calc(100dvh - 58px);
-        max-height: calc(100dvh - 58px);
-        padding: 22px 20px 28px;
-        overflow-y: auto;
-        background: #17213b;
-        box-shadow: -12px 12px 28px rgba(8, 15, 35, .28);
-        transform: translateX(105%);
-        visibility: hidden;
-        transition: transform .28s ease, visibility .28s ease;
+        left: 0;
+
+        z-index: 1055;
+
+        background: rgba(10, 17, 35, 0.48);
+
+        animation: navbarBackdropFade .2s ease;
     }
+
+
+    /* Drawer */
+
+    .navbar .navbar-collapse {
+        position: fixed;
+
+        top: 58px;
+        right: 0;
+        bottom: 0;
+
+        z-index: 1062;
+
+        display: block !important;
+
+        width: min(82vw, 320px);
+
+        height: calc(100vh - 58px);
+        height: calc(100dvh - 58px);
+
+        max-height: none;
+
+        padding: 22px 20px 28px;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        background: #17213b;
+
+        box-shadow: -12px 12px 28px rgba(8, 15, 35, .28);
+
+        transform: translateX(105%);
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+        transition:
+            transform .28s ease,
+            visibility .28s ease;
+    }
+
+
+    /* Open Drawer */
 
     .navbar .navbar-collapse.show {
         transform: translateX(0);
+
         visibility: visible;
+
+        pointer-events: auto;
     }
 
-    .navbar .navbar-collapse.collapsing {
-        height: calc(100dvh - 58px) !important;
-        transition: transform .28s ease;
-    }
+
+    /* Navigation Items */
 
     .navbar .navbar-nav {
+        display: flex;
+
+        flex-direction: column;
         align-items: stretch;
+
         gap: 8px;
+
         margin: 0 0 22px !important;
     }
 
@@ -133,22 +200,33 @@
 
     .navbar .nav-link {
         display: block;
+
         margin: 0;
+
         padding: 12px 13px;
+
         border-radius: 9px;
+
+        color: #ffffff;
+
         font-size: 15px;
     }
 
     .navbar .nav-link:hover,
     .navbar .nav-link:focus {
-        color: #fff;
-        background: rgba(255,255,255,.10);
+        color: #ffffff;
+        background: rgba(255, 255, 255, .10);
     }
+
+
+    /* Authentication Buttons */
 
     .navbar .nav-auth {
         display: flex;
+
         flex-direction: column;
         align-items: stretch;
+
         gap: 10px !important;
     }
 
@@ -157,22 +235,102 @@
         min-height: 43px;
     }
 
-    body:has(.navbar .navbar-collapse.show)::before {
-        content: "";
-        position: fixed;
-        inset: 58px 0 0;
-        z-index: 1055;
-        background: rgba(10, 17, 35, .48);
-    }
+
+    /* Hamburger Button */
 
     .navbar .navbar-toggler {
         position: relative;
+
         z-index: 1063;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 48px;
+        height: 48px;
+
+        padding: 8px;
+
+        border: 1px solid rgba(255, 255, 255, .5);
+
+        border-radius: 9px;
+
+        color: #ffffff;
+
+        box-shadow: none;
+        outline: none;
     }
+
+    .navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(167, 139, 250, .25);
+    }
+
+
+    /* Close Icon */
+
+    .navbar-close-icon {
+        color: #ffffff;
+        font-size: 25px;
+        line-height: 1;
+    }
+
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .navbar .navbar-collapse {
-        transition: none;
+
+/* =====================================================
+   BACKDROP ANIMATION
+===================================================== */
+
+@keyframes navbarBackdropFade {
+
+    from {
+        opacity: 0;
     }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 575.98px) {
+
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar .navbar-brand {
+        font-size: 21px;
+    }
+
+    .navbar .container-fluid {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .navbar .navbar-collapse {
+        width: min(82vw, 320px);
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar .navbar-collapse,
+    .navbar-backdrop {
+        transition: none;
+        animation: none;
+    }
+
 }

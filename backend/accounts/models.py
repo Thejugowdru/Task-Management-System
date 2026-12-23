@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.utils import timezone
 
 
 class UserManager(BaseUserManager):
@@ -35,6 +36,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     profile_photo = models.ImageField(
         upload_to="profile_photos/", null=True, blank=True
     )
+    date_joined = models.DateTimeField(default=timezone.now, editable=False)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
