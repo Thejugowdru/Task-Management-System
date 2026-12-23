@@ -1358,3 +1358,52 @@
     max-width: 1240px;
   }
 }
+
+/* Add-category popup inside the Add Task flow */
+.tm-add-category-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 23, 42, .48);
+}
+.tm-add-category-modal {
+  width: min(100%, 480px);
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .22);
+}
+.tm-add-category-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.tm-add-category-modal-header h2 { margin: 0 0 5px; font-size: 20px; font-weight: 700; color: #202633; }
+.tm-add-category-modal-header p { margin: 0; color: #778092; font-size: 13px; }
+.tm-add-category-modal-header > button { border: 0; background: transparent; color: #687386; padding: 4px; cursor: pointer; }
+.tm-add-category-modal .tm-add-field { margin-bottom: 16px; }
+.tm-add-category-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.tm-add-category-modal-actions button { border: 1px solid #d9deea; border-radius: 8px; padding: 10px 16px; background: #fff; color: #465064; cursor: pointer; }
+.tm-add-category-modal-actions button[type="submit"] { border-color: #6c55d9; background: #6c55d9; color: #fff; }
+.tm-add-category-modal-actions button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 480px) { .tm-add-category-modal { padding: 20px; } }
+
+/* Add-category popup inside the Add Task flow */
+.tm-add-category-overlay { position: fixed; inset: 0; z-index: 1600; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(15, 23, 42, .48); }
+.tm-add-category-modal { width: min(100%, 480px); padding: 24px; border-radius: 16px; background: #fff; box-shadow: 0 20px 60px rgba(15, 23, 42, .22); }
+.tm-add-category-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.tm-add-category-modal-header h2 { margin: 0 0 5px; font-size: 20px; font-weight: 700; color: #202633; }
+.tm-add-category-modal-header p { margin: 0; color: #778092; font-size: 13px; }
+.tm-add-category-modal-header > button { border: 0; background: transparent; color: #687386; padding: 4px; cursor: pointer; }
+.tm-add-category-modal .tm-add-field { margin-bottom: 16px; }
+.tm-add-category-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.tm-add-category-modal-actions button { border: 1px solid #d9deea; border-radius: 8px; padding: 10px 16px; background: #fff; color: #465064; cursor: pointer; }
+.tm-add-category-modal-actions button[type="submit"] { border-color: #6c55d9; background: #6c55d9; color: #fff; }
+.tm-add-category-modal-actions button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 480px) { .tm-add-category-modal { padding: 20px; } }

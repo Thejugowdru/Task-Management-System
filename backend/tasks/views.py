@@ -42,10 +42,12 @@ class TasksViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
     pagination_class = CustomPagination
     filterset_class = TaskFilter
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [DjangoFilterBackend,
+                       filters.SearchFilter, filters.OrderingFilter]
 
     search_fields = ["title", "description", "category__name"]
-    ordering_fields = ["title", "status", "priority", "due_date", "created_at", "updated_at"]
+    ordering_fields = ["title", "status", "priority",
+                       "due_date", "created_at", "updated_at"]
     ordering = ["-created_at"]
 
     def get_queryset(self):
@@ -56,20 +58,21 @@ class TasksViewSet(viewsets.ModelViewSet):
             with transaction.atomic():
                 serializer.save(user=self.request.user)
         except IntegrityError:
-            raise ValidationError({"title": "You already have an active task with this title."})
+            raise ValidationError(
+                {"title": "You already have an active task with this title."})
 
     def perform_update(self, serializer):
         try:
             with transaction.atomic():
                 serializer.save()
         except IntegrityError:
-            raise ValidationError({"title": "You already have an active task with this title."})
+            raise ValidationError(
+                {"title": "You already have an active task with this title."})
 
 
 class CategoryListView(ListAPIView):
     serializer_class = CategoryWithTaskCountSerializer
     permission_classes = [IsAuthenticated]
-    pagination_class = CustomPagination
 
     def get_queryset(self):
         return Category.objects.filter(user=self.request.user).annotate(task_count=Count("tasks"))
