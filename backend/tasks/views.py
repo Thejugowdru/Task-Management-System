@@ -73,9 +73,14 @@ class TasksViewSet(viewsets.ModelViewSet):
 class CategoryListView(ListAPIView):
     serializer_class = CategoryWithTaskCountSerializer
     permission_classes = [IsAuthenticated]
+    pagination_class = CustomPagination
+    filter_backends = [filters.SearchFilter]
+    search_fields = ["name", "description"]
 
     def get_queryset(self):
-        return Category.objects.filter(user=self.request.user).annotate(task_count=Count("tasks"))
+        return Category.objects.filter(
+            user=self.request.user
+        ).annotate(task_count=Count("tasks"))
 
 
 class DashboardSummaryView(generics.GenericAPIView):

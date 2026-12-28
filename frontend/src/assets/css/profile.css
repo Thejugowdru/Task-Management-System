@@ -506,3 +506,85 @@
 .tm-profile-camera { cursor: pointer; }
 .tm-profile-password-fields { align-content: start; }
 .tm-profile-actions button:disabled { opacity: .65; cursor: not-allowed; }
+
+
+/* Password visibility controls */
+.tm-password-input-wrap { position: relative; width: 100%; }
+.tm-password-input-wrap input { padding-right: 42px; }
+.tm-password-toggle { position: absolute; top: 50%; right: 7px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 29px; height: 29px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #66728a; cursor: pointer; }
+.tm-password-toggle:hover, .tm-password-toggle:focus-visible { color: #5526ed; background: #f1edff; outline: none; }
+.tm-password-toggle i { font-size: 15px; }
+
+
+/* Profile header aligned with Dashboard: title and account controls share one row. */
+.tm-profile-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 0;
+  padding: 17px 16px 0 18px;
+  margin: 0 0 16px;
+  border: 0;
+  background: transparent;
+}
+
+.tm-profile-heading {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.tm-profile-heading h1 {
+  margin: 0 0 4px;
+  color: #101010;
+  font-size: clamp(25px, 2.3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.tm-profile-heading p {
+  margin: 0;
+  color: #17213b;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.tm-profile-content {
+  padding-top: 0;
+}
+
+@media (max-width: 575.98px) {
+  .tm-profile-topbar {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 16px !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .tm-profile-heading {
+    display: block !important;
+    width: 100% !important;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+  }
+
+  .tm-profile-heading h1 {
+    margin: 0 0 4px !important;
+    font-size: 25px !important;
+    line-height: 1.18 !important;
+  }
+
+  .tm-profile-heading p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  .tm-profile-content {
+    padding: 0 0 28px !important;
+  }
+}

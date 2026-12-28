@@ -29,6 +29,7 @@ const Profile = () => {
   const [password, setPassword] = useState({ current_password: '', new_password: '', confirm_password: '' });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [visiblePasswords, setVisiblePasswords] = useState({ current_password: false, new_password: false, confirm_password: false });
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -85,9 +86,17 @@ const Profile = () => {
     <div className="tm-profile-layout">
       <Sidebar />
       <main className="tm-profile-main">
-        <header className="tm-profile-topbar"><div className="tm-profile-topbar-actions"><button type="button" className="tm-profile-notification" aria-label="Notifications"><i className="bi bi-bell"></i><span></span></button><ProfileDropdown /></div></header>
+        <header className="tm-profile-topbar">
+          <div className="tm-profile-heading">
+            <h1>User Profile</h1>
+            <p>View and update your account information.</p>
+          </div>
+          <div className="tm-profile-topbar-actions">
+            <button type="button" className="tm-profile-notification" aria-label="Notifications"><i className="bi bi-bell"></i><span></span></button>
+            <ProfileDropdown />
+          </div>
+        </header>
         <section className="tm-profile-content">
-          <div className="tm-profile-heading"><h1>User Profile</h1><p>View and update your account information.</p></div>
           <div className="tm-profile-grid">
             <aside className="tm-profile-summary-card">
               <div className="tm-profile-avatar-wrap"><div className="tm-profile-large-avatar">{photo ? <img src={photo} alt="Profile" /> : <i className="bi bi-person-fill"></i>}</div><label className="tm-profile-camera" htmlFor="profile-photo-upload" title="Choose profile photo"><i className="bi bi-camera-fill"></i></label><input id="profile-photo-upload" type="file" accept="image/*" hidden onChange={(event) => setPhotoFile(event.target.files?.[0] || null)} /></div>
@@ -97,7 +106,6 @@ const Profile = () => {
               <div className="tm-profile-stat-row"><i className="bi bi-calendar-event"></i><span>Joined On</span><strong>{joined}</strong></div>
               <div className="tm-profile-stat-row"><i className="bi bi-check-square"></i><span>Total Tasks</span><strong>{taskSummary.total_tasks}</strong></div>
               <div className="tm-profile-stat-row"><i className="bi bi-check-circle"></i><span>Completed Tasks</span><strong>{taskSummary.completed}</strong></div>
-              <p className="text-muted small mt-3 mb-0">Choose a photo and save your profile to upload it.</p>
             </aside>
 
             <section className="tm-profile-form-card">
@@ -115,9 +123,9 @@ const Profile = () => {
                 <div className="tm-profile-actions"><button type="button" className="tm-profile-cancel" onClick={() => { setProfile((current) => ({ ...current, first_name: user?.first_name || '', last_name: user?.last_name || '', email: user?.email || '' })); setPhotoFile(null); }}>Cancel</button><button type="submit" className="tm-profile-save" disabled={saving}><i className="bi bi-floppy"></i> {saving ? 'Saving...' : 'Update Profile'}</button></div>
               </form> : <form onSubmit={handlePasswordSubmit}>
                 <div className="tm-profile-fields-grid tm-profile-password-fields">
-                  <div className="tm-profile-field tm-profile-email-field"><label htmlFor="current-password">Current Password <span>*</span></label><input id="current-password" type="password" autoComplete="current-password" value={password.current_password} onChange={(event) => setPassword({ ...password, current_password: event.target.value })} required /></div>
-                  <div className="tm-profile-field"><label htmlFor="new-password">New Password <span>*</span></label><input id="new-password" type="password" autoComplete="new-password" minLength="8" value={password.new_password} onChange={(event) => setPassword({ ...password, new_password: event.target.value })} required /></div>
-                  <div className="tm-profile-field"><label htmlFor="confirm-password">Confirm New Password <span>*</span></label><input id="confirm-password" type="password" autoComplete="new-password" minLength="8" value={password.confirm_password} onChange={(event) => setPassword({ ...password, confirm_password: event.target.value })} required /></div>
+                  <div className="tm-profile-field tm-profile-email-field"><label htmlFor="current-password">Current Password <span>*</span></label><div className="tm-password-input-wrap"><input id="current-password" type={visiblePasswords.current_password ? 'text' : 'password'} autoComplete="current-password" value={password.current_password} onChange={(event) => setPassword({ ...password, current_password: event.target.value })} required /><button type="button" className="tm-password-toggle" aria-label={visiblePasswords.current_password ? 'Hide current password' : 'Show current password'} onClick={() => setVisiblePasswords((state) => ({ ...state, current_password: !state.current_password }))}><i className={`bi ${visiblePasswords.current_password ? 'bi-eye-slash' : 'bi-eye'}`}></i></button></div></div>
+                  <div className="tm-profile-field"><label htmlFor="new-password">New Password <span>*</span></label><div className="tm-password-input-wrap"><input id="new-password" type={visiblePasswords.new_password ? 'text' : 'password'} autoComplete="new-password" minLength="8" value={password.new_password} onChange={(event) => setPassword({ ...password, new_password: event.target.value })} required /><button type="button" className="tm-password-toggle" aria-label={visiblePasswords.new_password ? 'Hide new password' : 'Show new password'} onClick={() => setVisiblePasswords((state) => ({ ...state, new_password: !state.new_password }))}><i className={`bi ${visiblePasswords.new_password ? 'bi-eye-slash' : 'bi-eye'}`}></i></button></div></div>
+                  <div className="tm-profile-field"><label htmlFor="confirm-password">Confirm New Password <span>*</span></label><div className="tm-password-input-wrap"><input id="confirm-password" type={visiblePasswords.confirm_password ? 'text' : 'password'} autoComplete="new-password" minLength="8" value={password.confirm_password} onChange={(event) => setPassword({ ...password, confirm_password: event.target.value })} required /><button type="button" className="tm-password-toggle" aria-label={visiblePasswords.confirm_password ? 'Hide confirm password' : 'Show confirm password'} onClick={() => setVisiblePasswords((state) => ({ ...state, confirm_password: !state.confirm_password }))}><i className={`bi ${visiblePasswords.confirm_password ? 'bi-eye-slash' : 'bi-eye'}`}></i></button></div></div>
                 </div>
                 <div className="tm-profile-actions"><button type="button" className="tm-profile-cancel" onClick={() => setPassword({ current_password: '', new_password: '', confirm_password: '' })}>Clear</button><button type="submit" className="tm-profile-save" disabled={saving}><i className="bi bi-lock"></i> {saving ? 'Updating...' : 'Change Password'}</button></div>
               </form>}

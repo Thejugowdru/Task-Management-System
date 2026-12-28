@@ -18,7 +18,7 @@ const initialTasks = {
 };
 
 const MyTasks = () => {
-  const [tasks, setTasks] = useState(initialTasks);
+  const [tasks, setTasks] = useState({ ...initialTasks, page_size: window.matchMedia('(max-width: 767.98px)').matches ? 5 : 10 });
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
@@ -31,6 +31,17 @@ const MyTasks = () => {
   const [error, setError] = useState('');
   const [selectedTask, setSelectedTask] = useState(null);
   const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767.98px)');
+    const updatePageSize = () => {
+      const nextSize = media.matches ? 5 : 10;
+      setTasks((current) => current.page_size === nextSize ? current : { ...current, page_size: nextSize, current_page: 1 });
+    };
+    updatePageSize();
+    media.addEventListener?.('change', updatePageSize);
+    return () => media.removeEventListener?.('change', updatePageSize);
+  }, []);
 
   const fetchCategories = useCallback(async () => {
     try {
@@ -81,19 +92,38 @@ const MyTasks = () => {
 
   const handleDeleteTask = async () => {
     if (!selectedTask) return;
+    const taskId = selectedTask.id ?? selectedTask.pk;
+    if (taskId === undefined || taskId === null) {
+      toast.error('Task ID is missing. Please refresh the task list and try again.');
+      return;
+    }
+
     try {
       setDeleting(true);
-      await axiosInstance.delete(`tasks/${selectedTask.id}/`);
-      toast.success('Task deleted successfully.');
+      await axiosInstance.delete(`tasks/${taskId}/`);
+
+      // Close the dialog and remove the deleted item immediately.
       setSelectedTask(null);
-      const page = tasks.results.length === 1 && tasks.current_page > 1
+      const remainingTasks = tasks.results.filter(
+        (task) => String(task.id ?? task.pk) !== String(taskId)
+      );
+      setTasks((current) => ({
+        ...current,
+        results: remainingTasks,
+        count: Math.max(0, (current.count || 0) - 1),
+      }));
+      toast.success('Task deleted successfully.');
+
+      const page = remainingTasks.length === 0 && tasks.current_page > 1
         ? tasks.current_page - 1
         : tasks.current_page;
       await fetchMyTasks(page);
     } catch (err) {
-      toast.error(
-        err.response?.data?.detail || 'Unable to delete task.'
-      );
+      const data = err.response?.data;
+      const message = typeof data === 'string'
+        ? data
+        : data?.detail || data?.message || Object.values(data || {}).flat().join(' ') || `Unable to delete task (${err.response?.status || 'network error'}).`;
+      toast.error(message);
     } finally {
       setDeleting(false);
     }
@@ -181,6 +211,51 @@ const MyTasks = () => {
             </select>
           </div>
 
+          <div className="tm-task-mobile-cards">
+            {error ? (
+              <div className="tm-task-mobile-empty">
+                <p>{error}</p>
+                <button type="button" onClick={() => fetchMyTasks(tasks.current_page || 1)}>Retry</button>
+              </div>
+            ) : tasks.results.length ? (
+              tasks.results.map((task, index) => (
+                <article className="tm-task-mobile-card" key={task.id ?? task.pk}>
+                  <h2>{task.title}</h2>
+                  <div className="tm-task-mobile-meta">
+                    <div>
+                      <span className="tm-task-mobile-label">Category</span>
+                      <span className="tm-task-mobile-value">{task.category_name || '-'}</span>
+                    </div>
+                    <div>
+                      <span className="tm-task-mobile-label">Status</span>
+                      <span className={`tm-status-tag ${task.status?.toLowerCase().replace(/\\s+/g, '-')}`}>{task.status}</span>
+                    </div>
+                    <div>
+                      <span className="tm-task-mobile-label">Priority</span>
+                      <span className={`tm-priority-tag ${task.priority?.toLowerCase()}`}>{task.priority}</span>
+                    </div>
+                  </div>
+                  <div className="tm-task-mobile-due">
+                    <span className="tm-task-mobile-label">Due date &amp; time</span>
+                    <strong>
+                      {task.due_date ? new Date(task.due_date).toLocaleString('en-IN', {
+                        day: '2-digit', month: 'short', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit', hour12: true,
+                      }) : '-'}
+                    </strong>
+                  </div>
+                  <div className="tm-task-mobile-actions">
+                    <Link to={`/tasks/${task.id}`}><i className="bi bi-eye"></i> View</Link>
+                    <Link to={`/tasks/${task.id}/edit`}><i className="bi bi-pencil"></i> Edit</Link>
+                    <button type="button" onClick={() => setSelectedTask(task)}><i className="bi bi-trash3"></i> Delete</button>
+                  </div>
+                </article>
+              ))
+            ) : (
+              <div className="tm-task-mobile-empty">No tasks found.</div>
+            )}
+          </div>
+
           <div className="tm-task-table-wrap">
             <table className="tm-task-table">
               <thead>
@@ -230,11 +305,8 @@ const MyTasks = () => {
             </table>
           </div>
 
-          <div className="tm-task-table-footer">
-            <p>
-              Showing <strong>{tasks.count ? (tasks.current_page - 1) * tasks.page_size + 1 : 0} - {Math.min(tasks.current_page * tasks.page_size, tasks.count)}</strong>
-              {' '}of <strong>{tasks.count}</strong> tasks
-            </p>
+          {tasks.total_pages > 1 && (
+          <div className="tm-task-table-footer tm-pagination-only">
             <nav className="tm-pagination" aria-label="Task pages">
               <button type="button" disabled={!tasks.previous || loading} aria-label="Previous page" onClick={() => fetchMyTasks(tasks.current_page - 1)}>
                 <i className="bi bi-chevron-left"></i>
@@ -249,10 +321,11 @@ const MyTasks = () => {
               </button>
             </nav>
           </div>
+          )}
         </section>
 
         {selectedTask && (
-          <div className="tm-category-modal-overlay" onMouseDown={(event) => {
+          <div className="tm-task-delete-overlay" onMouseDown={(event) => {
             if (event.target === event.currentTarget && !deleting) setSelectedTask(null);
           }}>
             <section className="tm-category-modal tm-category-delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-task-title">

@@ -1223,3 +1223,448 @@
         animation-duration: .01ms !important;
     }
 }
+
+/* Category pagination matches the My Tasks pagination controls. */
+.tm-categories-content .tm-pagination-only {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 18px 2px 0;
+}
+.tm-categories-content .tm-pagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.tm-categories-content .tm-pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid #d5dcec;
+    border-radius: 10px;
+    background: rgba(255,255,255,.82);
+    color: #17213b;
+    font-size: 14px;
+    cursor: pointer;
+}
+.tm-categories-content .tm-pagination button.active {
+    border-color: #5b2be8;
+    background: #5b2be8;
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(91,43,232,.2);
+}
+.tm-categories-content .tm-pagination button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+
+/* Mobile category cards; desktop retains the original category table. */
+.tm-category-mobile-cards {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .tm-category-table-wrap {
+        display: none !important;
+    }
+
+    .tm-category-mobile-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tm-category-mobile-card {
+        width: 100%;
+        padding: 18px;
+        border: 1px solid #dce2f0;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(31, 45, 90, .05);
+    }
+
+    .tm-category-mobile-card-top {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+    }
+
+    .tm-category-mobile-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 58px;
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        background: #f0ebff;
+        color: #6238ed;
+        font-size: 27px;
+    }
+
+    .tm-category-mobile-heading {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .tm-category-mobile-heading h2 {
+        margin: 0 0 7px;
+        color: #172033;
+        font-size: 19px;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .tm-category-mobile-count span {
+        color: #8290aa;
+        font-size: 14px;
+    }
+
+    .tm-category-mobile-count {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 66px;
+        min-height: 70px;
+        padding: 7px;
+        border-radius: 15px;
+        background: #f5f2ff;
+    }
+
+    .tm-category-mobile-count strong {
+        color: #6238ed;
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .tm-category-mobile-description {
+        margin: 14px 0 0;
+        color: #65738f;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .tm-category-mobile-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 17px;
+        padding-top: 15px;
+        border-top: 1px solid #e8ecf5;
+    }
+
+    .tm-category-mobile-actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 9px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .tm-category-mobile-edit {
+        color: #6238ed;
+        background: #f0ebff;
+    }
+
+    .tm-category-mobile-delete {
+        color: #e33445;
+        background: #fff0f1;
+    }
+
+    .tm-category-mobile-empty {
+        padding: 22px;
+        border: 1px solid #dce2f0;
+        border-radius: 16px;
+        background: #fff;
+        color: #71809d;
+        text-align: center;
+    }
+
+    .tm-categories-content .tm-task-table-footer {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 380px) {
+    .tm-category-mobile-card {
+        padding: 14px;
+    }
+
+    .tm-category-mobile-icon {
+        flex-basis: 50px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .tm-category-mobile-heading h2 {
+        font-size: 17px;
+    }
+
+    .tm-category-mobile-count {
+        min-width: 58px;
+    }
+}
+
+
+/* FINAL RESPONSIVE CARD LAYOUT — cards on laptop and phone, no tables */
+.tm-categories-layout .tm-category-table-wrap {
+    display: none !important;
+}
+.tm-categories-layout .tm-category-mobile-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+}
+.tm-categories-layout .tm-category-mobile-card {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #dce2f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(31,45,90,.055);
+}
+.tm-categories-layout .tm-category-mobile-card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+.tm-categories-layout .tm-category-mobile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #f0ebff;
+    color: #6238ed;
+    font-size: 27px;
+}
+.tm-categories-layout .tm-category-mobile-heading {
+    flex: 1;
+    min-width: 0;
+}
+.tm-categories-layout .tm-category-mobile-heading h2 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 20px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+.tm-categories-layout .tm-category-mobile-heading span,
+.tm-categories-layout .tm-category-mobile-count span {
+    color: #8290aa;
+    font-size: 14px;
+}
+.tm-categories-layout .tm-category-mobile-count {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    min-height: 72px;
+    padding: 8px;
+    border-radius: 15px;
+    background: #f5f2ff;
+}
+.tm-categories-layout .tm-category-mobile-count strong {
+    color: #6238ed;
+    font-size: 24px;
+    line-height: 1.2;
+}
+.tm-categories-layout .tm-category-mobile-description {
+    margin: 14px 0 0;
+    color: #65738f;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.tm-categories-layout .tm-category-mobile-actions {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e8ecf5;
+}
+.tm-categories-layout .tm-category-mobile-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 9px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.tm-categories-layout .tm-category-mobile-edit {
+    color: #6238ed;
+    background: #f0ebff;
+}
+.tm-categories-layout .tm-category-mobile-delete {
+    color: #e33445;
+    background: #fff0f1;
+}
+.tm-categories-layout .tm-category-mobile-empty {
+    grid-column: 1 / -1;
+    padding: 22px;
+    border: 1px solid #dce2f0;
+    border-radius: 16px;
+    background: #fff;
+    color: #71809d;
+    text-align: center;
+}
+@media (max-width: 767.98px) {
+    .tm-categories-layout .tm-category-mobile-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 16px;
+    }
+    .tm-categories-layout .tm-category-mobile-card { padding: 17px; }
+}
+
+
+/* Compact mobile category cards */
+@media (max-width: 767.98px) {
+  .tm-categories-layout .tm-category-mobile-card {
+    padding: 12px !important;
+    border-radius: 15px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-card-top {
+    gap: 10px !important;
+  }
+
+  .tm-categories-layout .tm-category-mobile-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 22px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-heading h2 {
+    margin: 0 0 4px !important;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .tm-categories-layout .tm-category-mobile-count {
+    min-width: 54px !important;
+    min-height: 54px !important;
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-count strong {
+    font-size: 20px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-count span {
+    font-size: 12px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-description {
+    margin: 8px 0 0;
+    font-size: 12px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-actions {
+    gap: 8px !important;
+    margin-top: 11px !important;
+    padding-top: 10px !important;
+  }
+
+  .tm-categories-layout .tm-category-mobile-actions a {
+    min-height: 38px !important;
+    padding: 6px 8px !important;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+}
+
+/* Compact category cards on laptop and desktop */
+@media (min-width: 768px) {
+  .tm-categories-layout .tm-category-mobile-cards {
+    gap: 14px !important;
+    margin-top: 16px !important;
+  }
+
+  .tm-categories-layout .tm-category-mobile-card {
+    padding: 15px !important;
+    border-radius: 15px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-card-top {
+    gap: 11px !important;
+  }
+
+  .tm-categories-layout .tm-category-mobile-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 23px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-heading h2 {
+    margin: 0 0 4px !important;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .tm-categories-layout .tm-category-mobile-heading span,
+  .tm-categories-layout .tm-category-mobile-count span {
+    font-size: 12px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-count {
+    min-width: 56px;
+    min-height: 56px;
+    padding: 5px;
+    border-radius: 12px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-count strong {
+    font-size: 21px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-description {
+    margin: 9px 0 0;
+    font-size: 12px;
+  }
+
+  .tm-categories-layout .tm-category-mobile-actions {
+    gap: 8px !important;
+    margin-top: 12px !important;
+    padding-top: 11px !important;
+  }
+
+  .tm-categories-layout .tm-category-mobile-actions a {
+    min-height: 38px !important;
+    padding: 6px 8px !important;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+}

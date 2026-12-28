@@ -9,6 +9,7 @@ import axiosInstance from '../axiosInterceptor';
 
 const Categories = () => {
     const [categories, setCategories] = useState([]);
+    const [categoryPage, setCategoryPage] = useState({ results: [], count: 0, current_page: 1, total_pages: 1, page_size: window.matchMedia('(max-width: 767.98px)').matches ? 5 : 10, next: null, previous: null });
     const [category, setCategory] = useState({});
 
     const [addError, setAddError] = useState({});
@@ -21,55 +22,57 @@ const Categories = () => {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
 
+    useEffect(() => {
+        const media = window.matchMedia('(max-width: 767.98px)');
+        const updatePageSize = () => {
+            const nextSize = media.matches ? 5 : 10;
+            setCategoryPage((current) => current.page_size === nextSize
+                ? current
+                : { ...current, page_size: nextSize, current_page: 1 });
+        };
+        updatePageSize();
+        media.addEventListener?.('change', updatePageSize);
+        return () => media.removeEventListener?.('change', updatePageSize);
+    }, []);
+
     // =================================
     // FETCH ALL CATEGORIES
     // =================================
 
-    const fetchCategories = async () => {
+    const fetchCategories = async (page = 1) => {
         try {
             setLoading(true);
             setListError({});
 
-            // Fetch first page
-            const firstResponse = await axiosInstance.get(
-                'tasks/categories-with-task-count/'
+            const response = await axiosInstance.get(
+                'tasks/categories-with-task-count/',
+                {
+                    params: {
+                        'page-num': page,
+                        'page-size': categoryPage.page_size || 10,
+                        ...(searchTerm.trim() ? { search: searchTerm.trim() } : {}),
+                    },
+                }
             );
+            const data = response.data;
 
-            const firstPageData = firstResponse.data;
-
-            // If API is not paginated
-            if (!Array.isArray(firstPageData.results)) {
-                setCategories(
-                    Array.isArray(firstPageData)
-                        ? firstPageData
-                        : firstPageData.results || []
-                );
-                return;
+            // Supports both paginated and non-paginated Django responses.
+            if (Array.isArray(data)) {
+                setCategories(data);
+                setCategoryPage({ results: data, count: data.length, current_page: 1, total_pages: 1, page_size: data.length || 10, next: null, previous: null });
+            } else {
+                const results = data.results || [];
+                setCategories(results);
+                setCategoryPage({
+                    results,
+                    count: data.count ?? results.length,
+                    current_page: data.current_page ?? page,
+                    total_pages: data.total_pages ?? 1,
+                    page_size: data.page_size ?? 10,
+                    next: data.next ?? null,
+                    previous: data.previous ?? null,
+                });
             }
-
-            let allCategories = [...firstPageData.results];
-
-            const totalPages = firstPageData.total_pages || 1;
-
-            // Fetch remaining pages
-            for (let page = 2; page <= totalPages; page++) {
-                const response = await axiosInstance.get(
-                    'tasks/categories-with-task-count/',
-                    {
-                        params: {
-                            'page-num': page,
-                        },
-                    }
-                );
-
-                allCategories = [
-                    ...allCategories,
-                    ...(response.data.results || []),
-                ];
-            }
-
-            // Store all categories together
-            setCategories(allCategories);
 
         } catch (error) {
             setListError(
@@ -87,8 +90,12 @@ const Categories = () => {
     // =================================
 
     useEffect(() => {
-        fetchCategories();
-    }, []);
+        const timer = window.setTimeout(() => {
+            fetchCategories(1);
+        }, 350);
+
+        return () => window.clearTimeout(timer);
+    }, [categoryPage.page_size, searchTerm]);
 
     // =================================
     // CATEGORY INPUT HANDLER
@@ -283,9 +290,16 @@ const Categories = () => {
     // SEARCH CATEGORIES
     // =================================
 
-    const filteredCategories = categories.filter((item) =>
-        item.name?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    // Search is performed by the API across all categories, not only
+    // the records currently loaded for the visible page.
+    const filteredCategories = categories;
+
+    const getCategoryPages = () => {
+        const total = categoryPage.total_pages || 1;
+        const current = categoryPage.current_page || 1;
+        const start = Math.max(1, Math.min(current - 2, total - 4));
+        return Array.from({ length: Math.max(0, Math.min(5, total)) }, (_, index) => start + index);
+    };
 
     // =================================
     // COMPONENT
@@ -357,12 +371,60 @@ const Categories = () => {
                             placeholder="Search by category name..."
                             aria-label="Search categories"
                             value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
+                            onChange={(e) => { setSearchTerm(e.target.value); setCategoryPage((prev) => ({ ...prev, current_page: 1 })); }}
                         />
 
                     </div>
 
-                    {/* CATEGORY TABLE */}
+                    {/* MOBILE CATEGORY CARDS */}
+
+                    <div className="tm-category-mobile-cards">
+                        {loading ? (
+                            <div className="tm-category-mobile-empty">Loading categories...</div>
+                        ) : filteredCategories.length > 0 ? (
+                            filteredCategories.map((categoryItem, index) => (
+                                <article className="tm-category-mobile-card" key={categoryItem.id}>
+                                    <div className="tm-category-mobile-card-top">
+                                        <div className="tm-category-mobile-icon">
+                                            <i className="bi bi-folder2"></i>
+                                        </div>
+                                        <div className="tm-category-mobile-heading">
+                                            <h2>{categoryItem.name}</h2>
+                                        </div>
+                                        <div className="tm-category-mobile-count">
+                                            <strong>{categoryItem.task_count ?? 0}</strong>
+                                            <span>Tasks</span>
+                                        </div>
+                                    </div>
+                                    {categoryItem.description && (
+                                        <p className="tm-category-mobile-description">{categoryItem.description}</p>
+                                    )}
+                                    <div className="tm-category-mobile-actions">
+                                        <a
+                                            href="#edit-category-modal"
+                                            className="tm-category-mobile-edit"
+                                            onClick={() => handleEdit(categoryItem.id)}
+                                        >
+                                            <i className="bi bi-pencil"></i> Edit
+                                        </a>
+                                        <a
+                                            href="#delete-category-modal"
+                                            className="tm-category-mobile-delete"
+                                            onClick={() => handleDeleteModal(categoryItem)}
+                                        >
+                                            <i className="bi bi-trash3"></i> Delete
+                                        </a>
+                                    </div>
+                                </article>
+                            ))
+                        ) : (
+                            <div className="tm-category-mobile-empty">
+                                {searchTerm ? 'No matching categories found.' : listError.detail || 'No categories found.'}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* DESKTOP CATEGORY TABLE */}
 
                     <div className="tm-category-table-wrap">
 
@@ -461,23 +523,24 @@ const Categories = () => {
 
                     </div>
 
-                    {/* TABLE FOOTER */}
-
-                    <div className="tm-task-table-footer">
-
-                        <p>
-                            Showing{' '}
-                            <strong>
-                                {filteredCategories.length}
-                            </strong>
-                            {' '}of{' '}
-                            <strong>
-                                {categories.length}
-                            </strong>
-                            {' '}categories
-                        </p>
-
-                    </div>
+                    {/* PAGINATION */}
+                    {categoryPage.total_pages > 1 && (
+                        <div className="tm-task-table-footer tm-pagination-only">
+                            <nav className="tm-pagination" aria-label="Category pages">
+                                <button type="button" disabled={!categoryPage.previous || loading} aria-label="Previous page" onClick={() => fetchCategories(categoryPage.current_page - 1)}>
+                                    <i className="bi bi-chevron-left"></i>
+                                </button>
+                                {getCategoryPages().map((page) => (
+                                    <button key={page} type="button" className={categoryPage.current_page === page ? 'active' : ''} disabled={loading} aria-current={categoryPage.current_page === page ? 'page' : undefined} onClick={() => fetchCategories(page)}>
+                                        {page}
+                                    </button>
+                                ))}
+                                <button type="button" disabled={!categoryPage.next || loading} aria-label="Next page" onClick={() => fetchCategories(categoryPage.current_page + 1)}>
+                                    <i className="bi bi-chevron-right"></i>
+                                </button>
+                            </nav>
+                        </div>
+                    )}
 
                 </section>
 
